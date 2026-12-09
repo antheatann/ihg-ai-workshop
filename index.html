@@ -1,13 +1,1115 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IHG | AI Growth Card Generator</title><style>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>IHG | AI Growth Card Generator</title>
+    <style>
+
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
-:root{--navy:#10283f;--deep:#0a1c2e;--ink:#18334b;--muted:#647787;--line:#dce3e7;--paper:#f5f6f4;--accent:#b6a27d}*{box-sizing:border-box}body{margin:0;font-family:'Graphik Wide Trial','Graphik Wide','Noto Sans SC','Source Han Sans SC','思源黑体',Arial,sans-serif;color:var(--ink);background:var(--paper);font-weight:300}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #a28c63;outline-offset:3px}header{height:82px;background:var(--deep);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 42px;border-bottom:1px solid #ffffff22}.logo{display:flex;align-items:center;gap:22px}.wordmark{font-size:32px;letter-spacing:6px;font-weight:500;line-height:1}.wordmark small{display:block;font-size:8px;letter-spacing:1.7px;margin-top:7px}.logo img{width:105px;max-height:58px;object-fit:contain;filter:invert(1);mix-blend-mode:screen}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:500}.sub{color:var(--muted);font-size:13px;line-height:1.8}.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 82px)}aside{background:#edf0ef;border-right:1px solid var(--line);padding:35px 25px;display:flex;flex-direction:column;gap:26px}.steps{display:grid;gap:7px}.step{display:flex;align-items:center;gap:12px;text-align:left;border:0;background:none;color:#6a7b86;padding:13px 10px;font-size:13px}.step.active{color:var(--navy);background:white;border-left:2px solid var(--navy)}.step.done{color:var(--navy)}.step:disabled{cursor:default}.num{font-size:10px;letter-spacing:1px;color:#85929a}.asidebottom{margin-top:auto;border-top:1px solid #ccd5d9;padding-top:18px}main{padding:45px clamp(24px,6vw,85px);max-width:1260px;width:100%;margin:auto;align-self:start}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:35px}.status{font-size:11px;color:var(--muted)}.status:before{content:'';display:inline-block;width:6px;height:6px;background:#6b9582;border-radius:50%;margin-right:8px}.assistant{display:flex;gap:15px;align-items:flex-start}.spark{flex:none;width:38px;height:38px;border:1px solid #a6b5bd;display:grid;place-items:center;font-size:23px;color:var(--navy)}.content{flex:1;min-width:0}h1{font-size:clamp(28px,4vw,46px);line-height:1.25;font-weight:300;letter-spacing:-1.2px;margin:13px 0 14px}h2{font-weight:400;font-size:24px}p{line-height:1.8}label{display:block;font-size:12px;font-weight:500;margin-bottom:8px}input,textarea,select{width:100%;border:1px solid #cdd6db;border-radius:0;background:#fff;padding:13px 14px;color:var(--ink)}textarea{resize:vertical;min-height:85px}input::placeholder,textarea::placeholder{color:#9aa7ad}.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:25px 0}.wide{grid-column:1/-1}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}.primary,.secondary{padding:13px 22px;border:1px solid var(--navy);border-radius:2px;font-size:13px}.primary{background:var(--navy);color:white}.secondary{background:transparent;color:var(--navy)}.primary:hover{background:#25465f}.secondary:hover{background:#e6ebeb}.hero{margin-top:30px;height:230px;background:linear-gradient(90deg,#10283f99,#10283f00),url('https://digital.ihg.com/is/image/ihg/hotel-indigo-shanghai-4723960226-3x2') center 55%/cover,#263f52;position:relative;color:white;display:flex;align-items:end;padding:22px}.hero small{font-size:11px}.brandgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.brand{background:white;border:1px solid var(--line);text-align:left;padding:17px;min-height:95px;color:var(--ink)}.brand strong{display:block;font-size:14px;font-weight:500;margin-bottom:8px}.brand span{font-size:12px;color:var(--muted)}.brand.selected{border:1px solid var(--navy);box-shadow:inset 0 -2px var(--navy);background:#eef3f5}.auto{grid-column:1/-1;min-height:74px}.preview{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.preview img{width:105px;height:70px;object-fit:cover}.notice{padding:14px 16px;border-left:2px solid var(--accent);background:#edece6;font-size:12px;line-height:1.8}.review{border-top:1px solid var(--line);margin-top:24px}.review div{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:145px 1fr;gap:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.review b{font-weight:500}.loader{position:fixed;inset:0;background:var(--deep);color:white;z-index:10;display:grid;place-items:center;text-align:center;transition:opacity .45s}.loader.hide{opacity:0;pointer-events:none}.loadline{height:1px;background:#ffffff33;width:240px;margin:30px auto;overflow:hidden}.loadline:after{content:'';display:block;width:45%;height:1px;background:#d9c7a0;animation:slide 1s infinite}@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(230%)}}.analysisrow{padding:16px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}.analysisrow.complete{color:var(--ink)}.poster{background:white;border:1px solid var(--line);box-shadow:0 12px 35px #10283f12;overflow:hidden}.posterhead{background:var(--navy);color:white;padding:27px 30px}.posterhead h2{font-size:31px;margin:15px 0 8px;line-height:1.2}.posterphoto{height:185px;position:relative;background:linear-gradient(90deg,#10283f99,#10283f00),url('https://digital.ihg.com/is/image/ihg/hotel-indigo-shanghai-4723960226-3x2') center/cover,#263f52;display:flex;align-items:end;color:white;padding:15px;font-size:11px}.posterbody{padding:25px 30px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.block{border-top:1px solid #9babb5;padding-top:12px;break-inside:avoid}.block h3{font-size:13px;font-weight:500;margin:6px 0}.block p{font-size:12px;margin:0;line-height:1.7;overflow-wrap:anywhere}.bigidea{grid-column:1/-1;background:#edf1f2;padding:17px 20px}.bigidea p{font-size:21px;line-height:1.45;margin:8px 0}.foot{padding:12px 30px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}.error{color:#a34138;font-size:12px;margin-top:10px}.thread{margin:0 0 25px;display:grid;gap:8px}.bubble{justify-self:end;background:#e7edef;padding:9px 15px;font-size:12px;max-width:85%;overflow-wrap:anywhere}.hidden{display:none!important}@media(max-width:760px){header{padding:0 18px;height:70px}.shell{display:block}aside{padding:10px 15px;display:block}.asidebottom,aside>.eyebrow{display:none}.steps{display:flex;overflow:auto}.step{white-space:nowrap;font-size:11px;padding:10px}.step.active{border-left:0;border-bottom:2px solid var(--navy)}main{padding:25px 16px}.fields,.posterbody{grid-template-columns:1fr}.brandgrid{grid-template-columns:1fr 1fr}.assistant{gap:10px}.spark{width:30px;height:30px}.logo{gap:12px}.headerlabel{display:none}.posterhead,.posterbody{padding:20px}.topline{margin-bottom:22px}}@page{size:A4 portrait;margin:8mm}@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}header,aside,.topline,.resultintro,.actions,.thread,.loader{display:none!important}.shell,main{display:block;padding:0;margin:0;max-width:none}.poster{box-shadow:none;border:none}.posterhead{padding:17px 22px}.posterhead h2{font-size:24px}.posterphoto{height:125px}.posterbody{padding:15px 22px;gap:11px;grid-template-columns:1fr 1fr}.block p{font-size:10px}.bigidea p{font-size:16px}.foot{padding:8px 22px}}
-.headtools{display:flex;gap:6px}.headtools button{background:none;color:white;border:1px solid #ffffff40;padding:8px 12px}.headtools button.active{background:white;color:var(--navy)}.brand{text-align:center;min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.brand strong{margin:0}.brandmark{height:40px;max-width:135px;object-fit:contain;filter:grayscale(1) contrast(1.4)}.brandword{font-family:Georgia,serif;font-size:22px;letter-spacing:1px;color:#172b3b}.auto{min-height:65px}.assistant{display:block}.brand span{font-size:12px}input:focus::placeholder,textarea:focus::placeholder{color:transparent}.librarycard{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);padding:22px;margin:12px 0;color:var(--ink)}.librarycard:hover{border-color:var(--navy)}  .shell{grid-template-columns:290px minmax(0,1fr)} .step{white-space:nowrap;gap:10px}.steptext{white-space:nowrap;flex:1}.num{flex:none} aside button,aside .eyebrow,.headerlabel{white-space:nowrap;word-break:keep-all} h1,h2,h3{text-wrap:balance;word-break:keep-all;overflow-wrap:break-word} .req{color:#b4232c;font-weight:500}.brandrequired{grid-column:1/-1;font-size:12px}.brandlogo{width:100%;height:76px;display:flex;align-items:center;justify-content:center;padding:14px}.brandlogo img{max-width:100%;max-height:48px;object-fit:contain}.brand .brandname{font-size:12px;line-height:1.4;text-wrap:balance}.brand{min-width:0}.fields select{width:100%;padding:13px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:0}.fields select:invalid{color:#a0a9af}@media(max-width:760px){.shell{display:block}.steps{overflow-x:auto}.step{flex:none}} </style><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script></head><body><div class="loader" id="loader"><div><div class="wordmark">IHG<small>HOTELS & RESORTS</small></div><div class="loadline"></div><div class="eyebrow">正在初始化</div></div></div><header><div class="logo"><img src="https://www.ihgplc.com/~/media/Images/I/Ihg-Plc/images/about-us/our-history/history-images/history-2.jpg?h=422&iar=0&w=750" alt="IHG Hotels & Resorts" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="wordmark" style="display:none">IHG<small>HOTELS & RESORTS</small></div><div style="border-left:1px solid #ffffff40;padding-left:20px" class="headerlabel"><div class="eyebrow" id="teamlabel"></div><div style="font-size:12px;margin-top:6px;color:#b5c5d1"><span id="worklabel"></span></div></div></div><div class="headtools"><button onclick="setLang('zh')" id="zh">中文</button><button onclick="setLang('en')" id="en">EN</button></div></header><div class="shell"><aside><div class="eyebrow" id="sessionlabel"></div><button class="secondary" id="librarybtn" onclick="library()"></button><nav class="steps" id="steps"></nav><div class="asidebottom"><div class="eyebrow">AI Growth Card Generator</div><p class="sub"><span id="tagline"></span></p><button class="secondary" onclick="resetSession()"><span id="newlabel"></span></button></div></aside><main><div class="topline"><div class="eyebrow"><span id="skilllabel"></span></div><div class="status"><span id="statuslabel"></span></div></div><div id="screen"></div></main></div><script>
-const logoAssets=["https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_4.png", "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_1.png", "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_0.png", "https://development.ihg.com/sites/ihgplc/files/ihg/brand-logo/crowne-plaza-140x85-white.png", "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_8.png", "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_9.png", "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_10.png", "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_6.png", "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_7.png", "https://development.ihg.com/sites/ihgplc/files/2025-05/kimpton/Kimpton-Logo2024-White-Registered-spaced.png", "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_14.png"];const brandColors=["#234c84", "#8d713b", "#514a40", "#752349", "#8c2635", "#21823d", "#1664a0", "#253b55", "#377b72", "#343434", "#246477"];const brands=[['Hotel Indigo','英迪格酒店','邻里文化、精品生活方式','文化|历史|艺术|街区|heritage|culture|art|boutique','以邻里故事、在地设计及探索体验为核心'],['InterContinental','洲际酒店','国际奢华、目的地体验','奢华|高端|地标|luxury|landmark','以国际化奢华服务及目的地洞察为核心'],['Regent','丽晶酒店','现代奢华、精致体验','奢华|高净值|旗舰|luxury|premium','强调私密、精致的高端体验'],['Crowne Plaza','皇冠假日酒店','商务、会议与活动','商务|会议|会展|business|mice|office','以商务旅行、会议及高效工作体验为核心'],['HUALUXE','华邑酒店','中华待客之道、社交','中式|宴会|社交|中国文化|banquet','融合中华待客之道与餐饮社交场景'],['Holiday Inn','假日酒店','家庭、休闲与商务','家庭|亲子|休闲|family|leisure','提供适合家庭及多元旅行需求的体验'],['Holiday Inn Express','智选假日酒店','高效、便捷住宿','交通|机场|高铁|经济|airport|rail|budget','强调便捷高效及核心住宿需求'],['voco','voco 酒店','个性化、高端转换','改造|转换|存量|conversion|renovation','强调个性化体验及灵活的酒店转换潜力'],['EVEN Hotels','逸衡酒店','健康、活力生活方式','健康|运动|健身|wellness|fitness','以健康、活力及平衡生活方式为特色'],['Kimpton','金普顿酒店','设计、餐饮与社交','设计|餐饮|社交|design|dining','强调个性设计、餐饮与社交体验'],['Atwell Suites','Atwell Suites','长住、灵活空间','长住|公寓|extended stay|long stay','探索灵活住宿及长住需求']];
-let lang='zh',step=0,maxStep=0,mode='flow',sample=false,activeId=null;const $=id=>document.getElementById(id),T=(z,e)=>lang==='zh'?z:e,esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const blank=()=>({name:'',brand:'',project:'',city:'',location:'',surround:'',strength:'',competition:'',audience:'',position:'',challenge:'',growth:'',photos:[]});let s=blank(),cards=[];try{cards=JSON.parse(localStorage.getItem('ihg-cards-v2')||'[]')}catch(e){};const names=()=>[T('欢迎','Welcome'),T('选择品牌','Choose a Brand'),T('你的项目','Your Project'),T('增长目标','Growth Objectives'),T('确认与分析','Review & Analyze'),T('匹配卡','Match Card')];
-const englishDNA=['Neighborhood stories, locally inspired design and discovery.','International luxury and destination-led experiences.','Refined, intimate luxury experiences.','Business travel, meetings and productive stays.','Chinese hospitality, dining and social occasions.','Family-friendly stays and flexible travel experiences.','Efficient, convenient stays focused on essentials.','Distinctive experiences and flexible conversion potential.','Wellness, active living and balanced stays.','Individual design, dining and social experiences.','Flexible spaces and extended-stay experiences.'];
-function save(){if(mode!=='flow')return;for(let k in s){let e=$(k);if(e&&k!=='photos')s[k]=e.value}}function setLang(l){save();lang=l;document.documentElement.lang=l==='zh'?'zh-CN':'en';render()}function go(n){mode='flow';step=n;maxStep=Math.max(n,maxStep);render();window.scrollTo(0,0)}const required=['name','project','city','strength','audience','growth'];const cityGroups=[[["直辖市", "Municipalities"], [["北京", "Beijing"], ["上海", "Shanghai"], ["天津", "Tianjin"], ["重庆", "Chongqing"]]], [["河北", "Hebei"], [["石家庄", "Shijiazhuang"], ["唐山", "Tangshan"], ["秦皇岛", "Qinhuangdao"], ["邯郸", "Handan"], ["邢台", "Xingtai"], ["保定", "Baoding"], ["张家口", "Zhangjiakou"], ["承德", "Chengde"], ["沧州", "Cangzhou"], ["廊坊", "Langfang"], ["衡水", "Hengshui"]]], [["山西", "Shanxi"], [["太原", "Taiyuan"], ["大同", "Datong"], ["阳泉", "Yangquan"], ["长治", "Changzhi"], ["晋城", "Jincheng"], ["朔州", "Shuozhou"], ["晋中", "Jinzhong"], ["运城", "Yuncheng"], ["忻州", "Xinzhou"], ["临汾", "Linfen"], ["吕梁", "Lvliang"]]], [["内蒙古", "Inner Mongolia"], [["呼和浩特", "Hohhot"], ["包头", "Baotou"], ["乌海", "Wuhai"], ["赤峰", "Chifeng"], ["通辽", "Tongliao"], ["鄂尔多斯", "Ordos"], ["呼伦贝尔", "Hulunbuir"], ["巴彦淖尔", "Bayannur"], ["乌兰察布", "Ulanqab"]]], [["辽宁", "Liaoning"], [["沈阳", "Shenyang"], ["大连", "Dalian"], ["鞍山", "Anshan"], ["抚顺", "Fushun"], ["本溪", "Benxi"], ["丹东", "Dandong"], ["锦州", "Jinzhou"], ["营口", "Yingkou"], ["阜新", "Fuxin"], ["辽阳", "Liaoyang"], ["盘锦", "Panjin"], ["铁岭", "Tieling"], ["朝阳", "Chaoyang"], ["葫芦岛", "Huludao"]]], [["吉林", "Jilin"], [["长春", "Changchun"], ["吉林", "Jilin City"], ["四平", "Siping"], ["辽源", "Liaoyuan"], ["通化", "Tonghua"], ["白山", "Baishan"], ["松原", "Songyuan"], ["白城", "Baicheng"], ["延吉", "Yanji"]]], [["黑龙江", "Heilongjiang"], [["哈尔滨", "Harbin"], ["齐齐哈尔", "Qiqihar"], ["鸡西", "Jixi"], ["鹤岗", "Hegang"], ["双鸭山", "Shuangyashan"], ["大庆", "Daqing"], ["伊春", "Yichun"], ["佳木斯", "Jiamusi"], ["七台河", "Qitaihe"], ["牡丹江", "Mudanjiang"], ["黑河", "Heihe"], ["绥化", "Suihua"]]], [["江苏", "Jiangsu"], [["南京", "Nanjing"], ["无锡", "Wuxi"], ["徐州", "Xuzhou"], ["常州", "Changzhou"], ["苏州", "Suzhou"], ["南通", "Nantong"], ["连云港", "Lianyungang"], ["淮安", "Huaian"], ["盐城", "Yancheng"], ["扬州", "Yangzhou"], ["镇江", "Zhenjiang"], ["泰州", "Taizhou"], ["宿迁", "Suqian"]]], [["浙江", "Zhejiang"], [["杭州", "Hangzhou"], ["宁波", "Ningbo"], ["温州", "Wenzhou"], ["嘉兴", "Jiaxing"], ["湖州", "Huzhou"], ["绍兴", "Shaoxing"], ["金华", "Jinhua"], ["衢州", "Quzhou"], ["舟山", "Zhoushan"], ["台州", "Taizhou"], ["丽水", "Lishui"], ["义乌", "Yiwu"]]], [["安徽", "Anhui"], [["合肥", "Hefei"], ["芜湖", "Wuhu"], ["蚌埠", "Bengbu"], ["淮南", "Huainan"], ["马鞍山", "Maanshan"], ["淮北", "Huaibei"], ["铜陵", "Tongling"], ["安庆", "Anqing"], ["黄山", "Huangshan"], ["滁州", "Chuzhou"], ["阜阳", "Fuyang"], ["宿州", "Suzhou"], ["六安", "Luan"], ["亳州", "Bozhou"], ["池州", "Chizhou"], ["宣城", "Xuancheng"]]], [["福建", "Fujian"], [["福州", "Fuzhou"], ["厦门", "Xiamen"], ["莆田", "Putian"], ["三明", "Sanming"], ["泉州", "Quanzhou"], ["漳州", "Zhangzhou"], ["南平", "Nanping"], ["龙岩", "Longyan"], ["宁德", "Ningde"]]], [["江西", "Jiangxi"], [["南昌", "Nanchang"], ["景德镇", "Jingdezhen"], ["萍乡", "Pingxiang"], ["九江", "Jiujiang"], ["新余", "Xinyu"], ["鹰潭", "Yingtan"], ["赣州", "Ganzhou"], ["吉安", "Jian"], ["宜春", "Yichun"], ["抚州", "Fuzhou"], ["上饶", "Shangrao"]]], [["山东", "Shandong"], [["济南", "Jinan"], ["青岛", "Qingdao"], ["淄博", "Zibo"], ["枣庄", "Zaozhuang"], ["东营", "Dongying"], ["烟台", "Yantai"], ["潍坊", "Weifang"], ["济宁", "Jining"], ["泰安", "Taian"], ["威海", "Weihai"], ["日照", "Rizhao"], ["临沂", "Linyi"], ["德州", "Dezhou"], ["聊城", "Liaocheng"], ["滨州", "Binzhou"], ["菏泽", "Heze"]]], [["河南", "Henan"], [["郑州", "Zhengzhou"], ["开封", "Kaifeng"], ["洛阳", "Luoyang"], ["平顶山", "Pingdingshan"], ["安阳", "Anyang"], ["鹤壁", "Hebi"], ["新乡", "Xinxiang"], ["焦作", "Jiaozuo"], ["濮阳", "Puyang"], ["许昌", "Xuchang"], ["漯河", "Luohe"], ["三门峡", "Sanmenxia"], ["南阳", "Nanyang"], ["商丘", "Shangqiu"], ["信阳", "Xinyang"], ["周口", "Zhoukou"], ["驻马店", "Zhumadian"], ["济源", "Jiyuan"]]], [["湖北", "Hubei"], [["武汉", "Wuhan"], ["黄石", "Huangshi"], ["十堰", "Shiyan"], ["宜昌", "Yichang"], ["襄阳", "Xiangyang"], ["鄂州", "Ezhou"], ["荆门", "Jingmen"], ["孝感", "Xiaogan"], ["荆州", "Jingzhou"], ["黄冈", "Huanggang"], ["咸宁", "Xianning"], ["随州", "Suizhou"], ["恩施", "Enshi"], ["仙桃", "Xiantao"], ["潜江", "Qianjiang"], ["天门", "Tianmen"]]], [["湖南", "Hunan"], [["长沙", "Changsha"], ["株洲", "Zhuzhou"], ["湘潭", "Xiangtan"], ["衡阳", "Hengyang"], ["邵阳", "Shaoyang"], ["岳阳", "Yueyang"], ["常德", "Changde"], ["张家界", "Zhangjiajie"], ["益阳", "Yiyang"], ["郴州", "Chenzhou"], ["永州", "Yongzhou"], ["怀化", "Huaihua"], ["娄底", "Loudi"], ["吉首", "Jishou"]]], [["广东", "Guangdong"], [["广州", "Guangzhou"], ["深圳", "Shenzhen"], ["珠海", "Zhuhai"], ["汕头", "Shantou"], ["佛山", "Foshan"], ["韶关", "Shaoguan"], ["湛江", "Zhanjiang"], ["茂名", "Maoming"], ["肇庆", "Zhaoqing"], ["惠州", "Huizhou"], ["梅州", "Meizhou"], ["汕尾", "Shanwei"], ["河源", "Heyuan"], ["阳江", "Yangjiang"], ["清远", "Qingyuan"], ["东莞", "Dongguan"], ["中山", "Zhongshan"], ["潮州", "Chaozhou"], ["揭阳", "Jieyang"], ["云浮", "Yunfu"], ["江门", "Jiangmen"]]], [["广西", "Guangxi"], [["南宁", "Nanning"], ["柳州", "Liuzhou"], ["桂林", "Guilin"], ["梧州", "Wuzhou"], ["北海", "Beihai"], ["防城港", "Fangchenggang"], ["钦州", "Qinzhou"], ["贵港", "Guigang"], ["玉林", "Yulin"], ["百色", "Baise"], ["贺州", "Hezhou"], ["河池", "Hechi"], ["来宾", "Laibin"], ["崇左", "Chongzuo"]]], [["海南", "Hainan"], [["海口", "Haikou"], ["三亚", "Sanya"], ["三沙", "Sansha"], ["儋州", "Danzhou"], ["琼海", "Qionghai"], ["文昌", "Wenchang"], ["万宁", "Wanning"], ["东方", "Dongfang"], ["五指山", "Wuzhishan"]]], [["四川", "Sichuan"], [["成都", "Chengdu"], ["自贡", "Zigong"], ["攀枝花", "Panzhihua"], ["泸州", "Luzhou"], ["德阳", "Deyang"], ["绵阳", "Mianyang"], ["广元", "Guangyuan"], ["遂宁", "Suining"], ["内江", "Neijiang"], ["乐山", "Leshan"], ["南充", "Nanchong"], ["眉山", "Meishan"], ["宜宾", "Yibin"], ["广安", "Guangan"], ["达州", "Dazhou"], ["雅安", "Yaan"], ["巴中", "Bazhong"], ["资阳", "Ziyang"], ["西昌", "Xichang"], ["康定", "Kangding"], ["马尔康", "Maerkang"]]], [["贵州", "Guizhou"], [["贵阳", "Guiyang"], ["六盘水", "Liupanshui"], ["遵义", "Zunyi"], ["安顺", "Anshun"], ["毕节", "Bijie"], ["铜仁", "Tongren"], ["凯里", "Kaili"], ["都匀", "Duyun"], ["兴义", "Xingyi"]]], [["云南", "Yunnan"], [["昆明", "Kunming"], ["曲靖", "Qujing"], ["玉溪", "Yuxi"], ["保山", "Baoshan"], ["昭通", "Zhaotong"], ["丽江", "Lijiang"], ["普洱", "Puer"], ["临沧", "Lincang"], ["大理", "Dali"], ["景洪", "Jinghong"], ["楚雄", "Chuxiong"], ["蒙自", "Mengzi"], ["文山", "Wenshan"], ["芒市", "Mangshi"], ["香格里拉", "Shangri-La"]]], [["西藏", "Tibet"], [["拉萨", "Lhasa"], ["日喀则", "Shigatse"], ["昌都", "Chamdo"], ["林芝", "Nyingchi"], ["山南", "Shannan"], ["那曲", "Nagqu"]]], [["陕西", "Shaanxi"], [["西安", "Xian"], ["铜川", "Tongchuan"], ["宝鸡", "Baoji"], ["咸阳", "Xianyang"], ["渭南", "Weinan"], ["延安", "Yanan"], ["汉中", "Hanzhong"], ["榆林", "Yulin"], ["安康", "Ankang"], ["商洛", "Shangluo"]]], [["甘肃", "Gansu"], [["兰州", "Lanzhou"], ["嘉峪关", "Jiayuguan"], ["金昌", "Jinchang"], ["白银", "Baiyin"], ["天水", "Tianshui"], ["武威", "Wuwei"], ["张掖", "Zhangye"], ["平凉", "Pingliang"], ["酒泉", "Jiuquan"], ["庆阳", "Qingyang"], ["定西", "Dingxi"], ["陇南", "Longnan"], ["敦煌", "Dunhuang"], ["临夏", "Linxia"], ["合作", "Hezuo"]]], [["青海", "Qinghai"], [["西宁", "Xining"], ["海东", "Haidong"], ["格尔木", "Golmud"], ["德令哈", "Delingha"], ["玉树", "Yushu"]]], [["宁夏", "Ningxia"], [["银川", "Yinchuan"], ["石嘴山", "Shizuishan"], ["吴忠", "Wuzhong"], ["固原", "Guyuan"], ["中卫", "Zhongwei"]]], [["新疆", "Xinjiang"], [["乌鲁木齐", "Urumqi"], ["克拉玛依", "Karamay"], ["吐鲁番", "Turpan"], ["哈密", "Hami"], ["喀什", "Kashgar"], ["阿克苏", "Aksu"], ["和田", "Hotan"], ["伊宁", "Yining"], ["库尔勒", "Korla"], ["昌吉", "Changji"], ["博乐", "Bole"], ["塔城", "Tacheng"], ["阿勒泰", "Altay"], ["石河子", "Shihezi"]]], [["澳门", "Macau"], [["澳门", "Macau"]]]];function cityField(){return `<div><label for="city">${T('所在城市','City')}<span class="req"> *</span></label><select id="city" required><option value="" disabled ${!s.city?'selected':''}>${T('请选择城市','Select a city')}</option>${cityGroups.map(([g,cs])=>`<optgroup label="${T(...g)}">${cs.map(([z,e])=>`<option value="${T(z,e)}" ${s.city===z||s.city===e?'selected':''}>${T(z,e)}</option>`).join('')}</optgroup>`).join('')}</select></div>`}function field(k,z,e,pz,pe,area=false,wide=false){return `<div class="${wide?'wide':''}"><label for="${k}">${T(z,e)}${required.includes(k)?'<span class="req"> *</span>':''}</label>${area?`<textarea id="${k}" ${required.includes(k)?'required':''} placeholder="${T(pz,pe)}">${esc(s[k])}</textarea>`:`<input id="${k}" ${required.includes(k)?'required':''} placeholder="${T(pz,pe)}" value="${esc(s[k])}">`}</div>`}function intro(z,e,dz,de){return `<div class="eyebrow">${T('增长助手','Growth assistant')}</div><h1>${T(z,e).replace(/[。.]+$/,'')}</h1><p class="sub">${T(dz,de)}</p>`}function actions(z='继续',e='Continue'){return `<div class="actions">${step?`<button class="secondary" onclick="save();go(step-1)">${T('返回','Back')}</button>`:''}<button class="primary" onclick="next()">${T(z,e)} →</button>${step===0?`<button class="secondary" onclick="demo()">${T('查看示例匹配卡','View sample Match Card')}</button>`:''}</div><div class="error" id="err" role="alert"></div>`}function next(){save();if(step===0&&!s.name.trim())return $('err').textContent=T('请输入姓名。','Please enter your name.');if(step===1&&!s.brand)return $('err').textContent=T('请选择品牌或智能推荐。','Choose a brand or select Recommend a brand.');if(step===2&&(!s.project.trim()||!s.city.trim()||!s.strength.trim()))return $('err').textContent=T('请填写所有必填项目资料。','Complete all required project fields.');if(step===3&&(!s.audience.trim()||!s.growth.trim()))return $('err').textContent=T('请填写核心客群及增长方向。','Enter target guests and growth direction.');go(step+1)}function selectBrand(v){s.brand=v;render()}function resetSession(){if(mode==='flow'&&step!==0&&!confirm(T('开始新分析？当前未保存的输入将被清除。','Start a new analysis? Unsaved inputs will be cleared.')))return;s=blank();sample=false;activeId=null;maxStep=0;go(0)}
-function render(){for(let [id,z,e] of [['teamlabel','大中华区 · 发展团队','Greater China · Growth Team'],['worklabel','AI 技能工作台','AI Skill Workspace'],['sessionlabel','当前分析','Current analysis'],['librarybtn','我的匹配卡','My Match Cards'],['tagline','从品牌价值出发，发现项目增长可能。','From Brand Identity to Destination Opportunity.'],['newlabel','新建分析','New analysis'],['skilllabel','增长洞察 | AI 技能','Growth Intelligence | AI Skill'],['statuslabel','本地演示','Local demo']])$(id).textContent=T(z,e);$('zh').classList.toggle('active',lang==='zh');$('en').classList.toggle('active',lang==='en');$('steps').innerHTML=names().map((n,i)=>`<button class="step ${mode==='flow'&&i===step?'active':''}" ${mode!=='flow'||i>step?'disabled':''} onclick="save();go(${i})"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="steptext">${n}</span></button>`).join('');let h='';if(mode==='library'){h=intro('我的匹配卡','My Match Cards','查看保存在当前浏览器中的分析成果。','Review analyses saved in this browser.')+cards.map(c=>`<button class="librarycard" onclick="openCard('${c.id}')"><strong>${esc(c.data.project)}</strong><p class="sub">${esc(c.data.city)} · ${esc(c.data.name)} · ${esc(c.date)}</p></button>`).join('')+(!cards.length?`<p class="notice">${T('暂无已保存的匹配卡。','No saved Match Cards yet.')}</p>`:'')+`<button class="primary" onclick="resetSession()">${T('新建分析','New analysis')}</button> <button class="secondary" onclick="go(step)">${T('返回当前分析','Return to analysis')}</button>`;}else if(mode==='sample'||mode==='saved'){h=poster(mode==='sample'?sampleData():cards.find(c=>c.id===activeId).data,true)}else if(step===0){h=intro('发现下一个增长机会。','Discover the next growth opportunity.','欢迎使用 IHG 增长卡生成器。探索品牌与项目之间的连接，发现差异化价值。','Welcome to the IHG Growth Card Generator. Explore the connection between your brand and project.')+`<div class="fields">${field('name','你的姓名','Your name','请输入姓名','Enter your name',false,true)}</div>`+actions('开始分析','Start analysis')+`<div class="hero"><small>${T('上海外滩英迪格酒店','Hotel Indigo Shanghai On The Bund')}</small></div>`}else if(step===1){h=intro('选择品牌','Choose a Brand','选择意向品牌，或由系统根据项目资料推荐。','Choose your intended brand or let the system recommend one.')+`<div class="brandgrid" role="group" aria-label="Brand selection"><span class="req brandrequired">${T('品牌选择','Brand selection')} *</span><button class="brand auto ${s.brand==='auto'?'selected':''}" onclick="selectBrand('auto')"><strong>${T('智能推荐品牌','Recommend a brand')}</strong></button>${brands.map((b,i)=>`<button class="brand ${s.brand===b[0]?'selected':''}" onclick="selectBrand('${b[0]}')"><div class="brandlogo" style="background:${brandColors[i]}"><img src="${logoAssets[i]}" alt="${esc(b[0])}"></div><span class="brandname">${esc(b[0])}</span><span>${esc(b[1])}</span></button>`).join('')}</div>`+actions()}else if(step===2){h=intro('你的项目','Your Project','请填写项目背景。项目名称、所在城市及项目优势为必填项。','Provide project context. Project name, city and project strengths are required.')+`<div class="fields">${field('project','项目名称','Project name','例如：AN 899','e.g. AN 899')}${cityField()}${field('location','项目所在地介绍','Location context','区域文化、发展背景等','Local culture and development context',true,true)}${field('surround','周边商业、交通、景点及客源','Surroundings and demand','商圈、交通节点、客流特征','Commercial areas, transit and visitor flows',true)}${field('strength','项目特点与优势','Project strengths','建筑、区位、资产特色','Building, location and asset characteristics',true)}${field('competition','周边酒店及竞争品牌','Competitive landscape','已知的酒店及竞争环境','Known hotels and competitors',true,true)}<div class="wide"><label>${T('项目现场或周边图片（最多 3 张）','Project or surroundings photos (up to 3)')}</label><input type="file" accept="image/*" multiple onchange="upload(this.files)"><div class="preview" id="previews">${s.photos.map(p=>`<img src="${p}" alt="">`).join('')}</div></div></div>`+actions()}else if(step===3){h=intro('增长目标','Growth Objectives','明确项目希望实现的商业目标。','Define the commercial outcomes for your project.')+`<div class="fields">${field('audience','核心客群','Target guests','例如：文化探索者、商务客群','e.g. cultural explorers, business travelers',true)}${field('position','市场定位','Market positioning','例如：城市精品生活方式酒店','e.g. urban lifestyle boutique hotel',true)}${field('challenge','挑战或机会','Challenges or opportunities','例如：周边同质化竞争','e.g. undifferentiated local competition',true)}${field('growth','增长方向','Growth direction','例如：休闲、商务、长住、餐饮、会议','e.g. leisure, business, extended stay, dining, meetings',true)}</div>`+actions('确认项目简报','Review project brief')}else if(step===4){h=intro('确认分析方向','Review & Analyze','请检查项目简报，再生成匹配卡。','Review your brief before generating the Match Card.')+`<div class="review">${[['参与者','Participant',s.name],['品牌','Brand',s.brand==='auto'?T('智能推荐','Recommend a brand'):s.brand],['项目','Project',s.project],['城市','City',s.city],['所在地','Location',s.location],['周边','Surroundings',s.surround],['优势','Strengths',s.strength],['竞争','Competition',s.competition],['客群','Guests',s.audience],['定位','Positioning',s.position],['挑战','Challenges',s.challenge],['增长','Growth',s.growth]].map(([z,e,v])=>`<div><b>${T(z,e)}</b><span>${esc(v||T('未填写','Not provided'))}</span></div>`).join('')}</div><p class="notice">${T('本地规则生成的分析草稿，非实时 AI 或市场研究。','Local rule-based draft, not live AI or verified market research.')}</p><div class="actions"><button class="secondary" onclick="go(3)">${T('返回','Back')}</button><button class="primary" onclick="analyze()">${T('生成匹配卡','Generate Match Card')}</button></div>`}else h=poster(s,false);$('screen').innerHTML=h}
-async function upload(files){save();s.photos=[];for(let f of Array.from(files).slice(0,3)){if(!f.type.startsWith('image/'))continue;let url=await new Promise(r=>{let a=new FileReader();a.onload=()=>r(a.result);a.readAsDataURL(f)});s.photos.push(url)}render()}
-function recommend(d){if(d.brand!=='auto')return brands.findIndex(b=>b[0]===d.brand);let txt=Object.values(d).filter(x=>typeof x==='string').join(' ').toLowerCase(),scores=brands.map(b=>b[3].split('|').filter(k=>txt.includes(k.toLowerCase())).length);return Math.max(...scores)>0?scores.indexOf(Math.max(...scores)):-1}function analyze(){mode='analyzing';$('screen').innerHTML=intro('正在整理项目洞察','Synthesizing project insights','正在匹配品牌特征与项目需求。','Connecting brand characteristics and project needs.')+`<div class="loadline" style="background:#cad4da;margin-left:0"></div>`;setTimeout(()=>{if(mode!=='analyzing')return;go(5);store()},1100)}
-function poster(d,readonly){let i=recommend(d),b=brands[i],a=d.audience||T('待验证客群','Potential guests'),st=d.strength||T('待补充的项目优势','Project strengths to be confirmed'),g=d.growth||T('产品及合作机会','Product and partnership opportunities'),loc=d.location||d.city;let blocks=[['品牌基因','The Brand DNA',b?T(b[4],englishDNA[i]):T('资料不足，需进一步确认品牌。','More context is needed to recommend a brand.')],['目的地机会','The Destination Opportunity',T(`结合${loc}与${d.surround||'周边环境'}，探索${a}需求。`,`Explore demand from ${a} in ${loc}, considering ${d.surround||'local surroundings'}.`)],['品牌与目的地契合','The Brand × Destination Match',T(`结合${st}，验证品牌体验与目标客群的契合度。`,`Test how the brand experience aligns with ${st} and target guests.`)],['差异化价值','The Differentiation',T(`围绕${d.position||'市场定位'}，将${st}转化为宾客体验，并验证竞争优势。`,`Translate ${st} into guest experiences aligned with ${d.position||'market positioning'}, and validate competitive advantage.`)],['增长机会','The Growth Opportunity',T(`1. 围绕${a}设计体验。 2. 测试${g}的商业场景。 3. 探索本地合作与营销。`,`1. Design experiences for ${a}. 2. Test commercial opportunities in ${g}. 3. Explore local partnerships and marketing.`)]];return `<div class="resultintro">${intro(mode==='sample'?'示例匹配卡':'品牌 × 目的地匹配卡',mode==='sample'?'Sample Match Card':'Brand × Destination Match Card','分析草稿 · 供团队讨论及验证。','Draft analysis for team discussion and validation.')}</div><article class="poster" id="poster"><div class="posterhead"><div class="eyebrow">${T('IHG · 品牌 × 目的地匹配卡','IHG · Brand × Destination Match Card')}</div><h2>${esc(b?T(b[1],b[0]):T('品牌待确认','Brand to be confirmed'))} × ${esc(d.project)}</h2><div>${esc(d.city)} · ${esc(d.name)}</div></div><div class="posterphoto" ${d.photos.length?`style="background-image:url('${d.photos[0]}')"`:''}>${d.photos.length?T('项目图片','Project image'):T('参考图片 · 上海外滩英迪格酒店','Reference · Hotel Indigo Shanghai On The Bund')}</div><div class="posterbody">${blocks.map(([z,e,v],j)=>`<section class="block ${j===4?'wide':''}"><div class="eyebrow">0${j+1}</div><h3>${T(z,e)}</h3><p>${esc(v)}</p></section>`).join('')}<section class="bigidea"><div class="eyebrow">${T('一句话项目定位','BIG IDEA')}</div><p>${esc(T(`${d.city} · 以项目特色连接${a}，创造差异化体验。`,`${d.city}: Connecting project strengths with ${a} through distinctive experiences.`))}</p></section></div><div class="foot">${T('IHG 发展团队 · 概念原型','IHG Growth Team · Prototype')}<span>${T('待验证的机会假设','Unverified opportunity hypotheses')}</span></div></article><div class="actions"><button class="primary" onclick="savePDF(this)">${T('保存为 PDF','Save as PDF')}</button>${readonly?`<button class="secondary" onclick="${mode==='sample'?'go(step)':'library()'}">${T('返回','Back')}</button>`:`<button class="secondary" onclick="store(true)">${T('保存匹配卡','Save Match Card')}</button><button class="secondary" onclick="go(4)">${T('编辑输入','Edit inputs')}</button>`}<span id="savedmsg" class="sub"></span></div>`}async function savePDF(btn){const old=btn.textContent;btn.disabled=true;btn.textContent=T('正在导出…','Exporting…');try{await document.fonts.ready;const el=$('poster');const canvas=await html2canvas(el,{scale:2,useCORS:true,backgroundColor:'#ffffff'});const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});const ratio=Math.min(194/canvas.width,281/canvas.height);const w=canvas.width*ratio,h=canvas.height*ratio;pdf.addImage(canvas.toDataURL('image/jpeg',0.96),'JPEG',(210-w)/2,8,w,h);pdf.save('IHG-Match-Card.pdf')}catch(e){alert(T('PDF 导出失败，请检查网络连接后重试。','PDF export failed. Check your internet connection and try again.'))}finally{btn.disabled=false;btn.textContent=old}}function store(show=false){let id=activeId||String(Date.now());activeId=id;let c={id,data:JSON.parse(JSON.stringify(s)),date:new Date().toLocaleDateString('zh-CN')};cards=[c,...cards.filter(x=>x.id!==id)];let msg=T('已保存','Saved');try{localStorage.setItem('ihg-cards-v2',JSON.stringify(cards))}catch(e){msg=T('浏览器存储不足，仅本次会话可用。','Browser storage unavailable; saved for this session only.')}if($('savedmsg'))$('savedmsg').textContent=msg}function library(){save();mode='library';render()}function openCard(id){mode='saved';activeId=id;render()}function sampleData(){return {...blank(),name:T('示例','Demo'),brand:'Hotel Indigo',project:'AN 899',city:T('上海','Shanghai'),location:T('历史文化街区（假设）','Historic cultural district (hypothetical)'),surround:T('商业街区与文化景点','Commercial streets and cultural attractions'),strength:T('历史建筑改造与在地文化','Heritage building conversion and local culture'),audience:T('城市文化探索者','Urban cultural explorers'),position:T('精品生活方式酒店','Boutique lifestyle hotel'),growth:T('文化体验、餐饮及本地合作','Cultural experiences, dining and local partnerships')}}function demo(){save();mode='sample';render()}render();setTimeout(()=>$('loader').classList.add('hide'),1000);
-</script></body></html>
+
+:root {
+  --navy: #10283f;
+  --deep: #0a1c2e;
+  --ink: #18334b;
+  --muted: #647787;
+  --line: #dce3e7;
+  --paper: #f5f6f4;
+  --accent: #b6a27d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Graphik Wide Trial','Graphik Wide','Noto Sans SC','Source Han Sans SC','思源黑体',Arial,sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-weight: 300;
+}
+
+button,input,textarea,select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+  outline: 2px solid #a28c63;
+  outline-offset: 3px;
+}
+
+header {
+  height: 82px;
+  background: var(--deep);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 42px;
+  border-bottom: 1px solid #ffffff22;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.wordmark {
+  font-size: 32px;
+  letter-spacing: 6px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.wordmark small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1.7px;
+  margin-top: 7px;
+}
+
+.logo img {
+  width: 105px;
+  max-height: 58px;
+  object-fit: contain;
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0,1fr);
+  min-height: calc(100vh - 82px);
+}
+
+aside {
+  background: #edf0ef;
+  border-right: 1px solid var(--line);
+  padding: 35px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.steps {
+  display: grid;
+  gap: 7px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  border: 0;
+  background: none;
+  color: #6a7b86;
+  padding: 13px 10px;
+  font-size: 13px;
+}
+
+.step.active {
+  color: var(--navy);
+  background: white;
+  border-left: 2px solid var(--navy);
+}
+
+.step.done {
+  color: var(--navy);
+}
+
+.step:disabled {
+  cursor: default;
+}
+
+.num {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #85929a;
+}
+
+.asidebottom {
+  margin-top: auto;
+  border-top: 1px solid #ccd5d9;
+  padding-top: 18px;
+}
+
+main {
+  padding: 45px clamp(24px,6vw,85px);
+  max-width: 1260px;
+  width: 100%;
+  margin: auto;
+  align-self: start;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+  margin-bottom: 35px;
+}
+
+.status {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.status:before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #6b9582;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.assistant {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.spark {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #a6b5bd;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  color: var(--navy);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+h1 {
+  font-size: clamp(28px,4vw,46px);
+  line-height: 1.25;
+  font-weight: 300;
+  letter-spacing: -1.2px;
+  margin: 13px 0 14px;
+}
+
+h2 {
+  font-weight: 400;
+  font-size: 24px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+input,textarea,select {
+  width: 100%;
+  border: 1px solid #cdd6db;
+  border-radius: 0;
+  background: #fff;
+  padding: 13px 14px;
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+input::placeholder,textarea::placeholder {
+  color: #9aa7ad;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.wide {
+  grid-column: 1/-1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.primary,.secondary {
+  padding: 13px 22px;
+  border: 1px solid var(--navy);
+  border-radius: 2px;
+  font-size: 13px;
+}
+
+.primary {
+  background: var(--navy);
+  color: white;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--navy);
+}
+
+.primary:hover {
+  background: #25465f;
+}
+
+.secondary:hover {
+  background: #e6ebeb;
+}
+
+.hero {
+  margin-top: 30px;
+  height: 230px;
+  background: linear-gradient(90deg,#10283f99,#10283f00),url('https://digital.ihg.com/is/image/ihg/hotel-indigo-shanghai-4723960226-3x2') center 55%/cover,#263f52;
+  position: relative;
+  color: white;
+  display: flex;
+  align-items: end;
+  padding: 22px;
+}
+
+.hero small {
+  font-size: 11px;
+}
+
+.brandgrid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.brand {
+  background: white;
+  border: 1px solid var(--line);
+  text-align: left;
+  padding: 17px;
+  min-height: 95px;
+  color: var(--ink);
+}
+
+.brand strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.brand span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.brand.selected {
+  border: 1px solid var(--navy);
+  box-shadow: inset 0 -2px var(--navy);
+  background: #eef3f5;
+}
+
+.auto {
+  grid-column: 1/-1;
+  min-height: 74px;
+}
+
+.preview {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.preview img {
+  width: 105px;
+  height: 70px;
+  object-fit: cover;
+}
+
+.notice {
+  padding: 14px 16px;
+  border-left: 2px solid var(--accent);
+  background: #edece6;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.review {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+}
+
+.review div {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 10px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review b {
+  font-weight: 500;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--deep);
+  color: white;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  transition: opacity .45s;
+}
+
+.loader.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loadline {
+  height: 1px;
+  background: #ffffff33;
+  width: 240px;
+  margin: 30px auto;
+  overflow: hidden;
+}
+
+.loadline:after {
+  content: '';
+  display: block;
+  width: 45%;
+  height: 1px;
+  background: #d9c7a0;
+  animation: slide 1s infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(230%);
+  }
+}
+
+.analysisrow {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.analysisrow.complete {
+  color: var(--ink);
+}
+
+.poster {
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 35px #10283f12;
+  overflow: hidden;
+}
+
+.posterhead {
+  background: var(--navy);
+  color: white;
+  padding: 27px 30px;
+}
+
+.posterhead h2 {
+  font-size: 31px;
+  margin: 15px 0 8px;
+  line-height: 1.2;
+}
+
+.posterphoto {
+  height: 185px;
+  position: relative;
+  background: linear-gradient(90deg,#10283f99,#10283f00),url('https://digital.ihg.com/is/image/ihg/hotel-indigo-shanghai-4723960226-3x2') center/cover,#263f52;
+  display: flex;
+  align-items: end;
+  color: white;
+  padding: 15px;
+  font-size: 11px;
+}
+
+.posterbody {
+  padding: 25px 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.block {
+  border-top: 1px solid #9babb5;
+  padding-top: 12px;
+  break-inside: avoid;
+}
+
+.block h3 {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 6px 0;
+}
+
+.block p {
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.bigidea {
+  grid-column: 1/-1;
+  background: #edf1f2;
+  padding: 17px 20px;
+}
+
+.bigidea p {
+  font-size: 21px;
+  line-height: 1.45;
+  margin: 8px 0;
+}
+
+.foot {
+  padding: 12px 30px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.error {
+  color: #a34138;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.thread {
+  margin: 0 0 25px;
+  display: grid;
+  gap: 8px;
+}
+
+.bubble {
+  justify-self: end;
+  background: #e7edef;
+  padding: 9px 15px;
+  font-size: 12px;
+  max-width: 85%;
+  overflow-wrap: anywhere;
+}
+
+.hidden {
+  display: none!important;
+}
+
+@media(max-width:760px) {
+  header {
+    padding: 0 18px;
+    height: 70px;
+  }
+  .shell {
+    display: block;
+  }
+  aside {
+    padding: 10px 15px;
+    display: block;
+  }
+  .asidebottom,aside>.eyebrow {
+    display: none;
+  }
+  .steps {
+    display: flex;
+    overflow: auto;
+  }
+  .step {
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 10px;
+  }
+  .step.active {
+    border-left: 0;
+    border-bottom: 2px solid var(--navy);
+  }
+  main {
+    padding: 25px 16px;
+  }
+  .fields,.posterbody {
+    grid-template-columns: 1fr;
+  }
+  .brandgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .assistant {
+    gap: 10px;
+  }
+  .spark {
+    width: 30px;
+    height: 30px;
+  }
+  .logo {
+    gap: 12px;
+  }
+  .headerlabel {
+    display: none;
+  }
+  .posterhead,.posterbody {
+    padding: 20px;
+  }
+  .topline {
+    margin-bottom: 22px;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  body {
+    background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  header,aside,.topline,.resultintro,.actions,.thread,.loader {
+    display: none!important;
+  }
+  .shell,main {
+    display: block;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+  .poster {
+    box-shadow: none;
+    border: none;
+  }
+  .posterhead {
+    padding: 17px 22px;
+  }
+  .posterhead h2 {
+    font-size: 24px;
+  }
+  .posterphoto {
+    height: 125px;
+  }
+  .posterbody {
+    padding: 15px 22px;
+    gap: 11px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .block p {
+    font-size: 10px;
+  }
+  .bigidea p {
+    font-size: 16px;
+  }
+  .foot {
+    padding: 8px 22px;
+  }
+}
+
+.headtools {
+  display: flex;
+  gap: 6px;
+}
+
+.headtools button {
+  background: none;
+  color: white;
+  border: 1px solid #ffffff40;
+  padding: 8px 12px;
+}
+
+.headtools button.active {
+  background: white;
+  color: var(--navy);
+}
+
+.brand {
+  text-align: center;
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.brand strong {
+  margin: 0;
+}
+
+.brandmark {
+  height: 40px;
+  max-width: 135px;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.4);
+}
+
+.brandword {
+  font-family: Georgia,serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: #172b3b;
+}
+
+.auto {
+  min-height: 65px;
+}
+
+.assistant {
+  display: block;
+}
+
+.brand span {
+  font-size: 12px;
+}
+
+input:focus::placeholder,textarea:focus::placeholder {
+  color: transparent;
+}
+
+.librarycard {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 22px;
+  margin: 12px 0;
+  color: var(--ink);
+}
+
+.librarycard:hover {
+  border-color: var(--navy);
+}
+
+.shell {
+  grid-template-columns: 290px minmax(0,1fr);
+}
+
+.step {
+  white-space: nowrap;
+  gap: 10px;
+}
+
+.steptext {
+  white-space: nowrap;
+  flex: 1;
+}
+
+.num {
+  flex: none;
+}
+
+aside button,aside .eyebrow,.headerlabel {
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+h1,h2,h3 {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.req {
+  color: #b4232c;
+  font-weight: 500;
+}
+
+.brandrequired {
+  grid-column: 1/-1;
+  font-size: 12px;
+}
+
+.brandlogo {
+  width: 100%;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.brandlogo img {
+  max-width: 100%;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.brand .brandname {
+  font-size: 12px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.brand {
+  min-width: 0;
+}
+
+.fields select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  border-radius: 0;
+}
+
+.fields select:invalid {
+  color: #a0a9af;
+}
+
+@media(max-width:760px) {
+  .shell {
+    display: block;
+  }
+  .steps {
+    overflow-x: auto;
+  }
+  .step {
+    flex: none;
+  }
+}
+</style>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js">
+</script>
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div>
+      <div class="wordmark">IHG<small>HOTELS & RESORTS</small>
+    </div>
+    <div class="loadline">
+    </div>
+    <div class="eyebrow">正在初始化</div>
+  </div>
+</div>
+<header>
+  <div class="logo">
+    <img src="https://www.ihgplc.com/~/media/Images/I/Ihg-Plc/images/about-us/our-history/history-images/history-2.jpg?h=422&iar=0&w=750" alt="IHG Hotels & Resorts" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <div class="wordmark" style="display:none">IHG<small>HOTELS & RESORTS</small>
+  </div>
+  <div style="border-left:1px solid #ffffff40;padding-left:20px" class="headerlabel">
+    <div class="eyebrow" id="teamlabel">
+    </div>
+    <div style="font-size:12px;margin-top:6px;color:#b5c5d1">
+      <span id="worklabel">
+    </span>
+  </div>
+</div>
+</div>
+<div class="headtools">
+  <button onclick="setLang('zh')" id="zh">中文</button>
+  <button onclick="setLang('en')" id="en">EN</button>
+</div>
+</header>
+<div class="shell">
+  <aside>
+    <div class="eyebrow" id="sessionlabel">
+    </div>
+    <button class="secondary" id="librarybtn" onclick="library()">
+  </button>
+  <nav class="steps" id="steps">
+  </nav>
+  <div class="asidebottom">
+    <div class="eyebrow">AI Growth Card Generator</div>
+    <p class="sub">
+    <span id="tagline">
+  </span>
+</p>
+<button class="secondary" onclick="resetSession()">
+<span id="newlabel">
+</span>
+</button>
+</div>
+</aside>
+<main>
+  <div class="topline">
+    <div class="eyebrow">
+      <span id="skilllabel">
+    </span>
+  </div>
+  <div class="status">
+    <span id="statuslabel">
+  </span>
+</div>
+</div>
+<div id="screen">
+</div>
+</main>
+</div>
+<script>
+const logoAssets = [
+    "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_4.png",
+    "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_1.png",
+    "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_0.png",
+    "https://development.ihg.com/sites/ihgplc/files/ihg/brand-logo/crowne-plaza-140x85-white.png",
+    "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_8.png",
+    "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_9.png",
+    "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_10.png",
+    "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_6.png",
+    "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_7.png",
+    "https://development.ihg.com/sites/ihgplc/files/2025-05/kimpton/Kimpton-Logo2024-White-Registered-spaced.png",
+    "https://development.ihg.com/sites/ihgplc/files/2022-06/Frame_14.png",
+    "https://development.ihg.com/sites/ihgplc/files/IHG/Brand%20logos/Garner-logo-black.png",
+    "https://development.ihg.com/sites/ihgplc/files/2026-04/noted_collection_trsp.png"
+];
+
+const brandColors = [
+    "#234c84",
+    "#8d713b",
+    "#514a40",
+    "#752349",
+    "#8c2635",
+    "#21823d",
+    "#1664a0",
+    "#253b55",
+    "#377b72",
+    "#343434",
+    "#246477",
+    "#dce9d1",
+    "#e8dfd1"
+];
+
+const brands = [
+    ['Hotel Indigo', '英迪格酒店', '邻里文化、精品生活方式', '文化|历史|艺术|街区|heritage|culture|art|boutique', '以邻里故事、在地设计及探索体验为核心'],
+    ['InterContinental', '洲际酒店', '国际奢华、目的地体验', '奢华|高端|地标|luxury|landmark', '以国际化奢华服务及目的地洞察为核心'],
+    ['Regent', '丽晶酒店', '现代奢华、精致体验', '奢华|高净值|旗舰|luxury|premium', '强调私密、精致的高端体验'],
+    ['Crowne Plaza', '皇冠假日酒店', '商务、会议与活动', '商务|会议|会展|business|mice|office', '以商务旅行、会议及高效工作体验为核心'],
+    ['HUALUXE', '华邑酒店', '中华待客之道、社交', '中式|宴会|社交|中国文化|banquet', '融合中华待客之道与餐饮社交场景'],
+    ['Holiday Inn', '假日酒店', '家庭、休闲与商务', '家庭|亲子|休闲|family|leisure', '提供适合家庭及多元旅行需求的体验'],
+    ['Holiday Inn Express', '智选假日酒店', '高效、便捷住宿', '交通|机场|高铁|经济|airport|rail|budget', '强调便捷高效及核心住宿需求'],
+    ['voco', 'voco 酒店', '个性化、高端转换', '改造|转换|存量|conversion|renovation', '强调个性化体验及灵活的酒店转换潜力'],
+    ['EVEN Hotels', '逸衡酒店', '健康、活力生活方式', '健康|运动|健身|wellness|fitness', '以健康、活力及平衡生活方式为特色'],
+    ['Kimpton', '金普顿酒店', '设计、餐饮与社交', '设计|餐饮|社交|design|dining', '强调个性设计、餐饮与社交体验'],
+    ['Atwell Suites', 'Atwell Suites', '长住、灵活空间', '长住|公寓|extended stay|long stay', '探索灵活住宿及长住需求'],
+    ['Garner', '佳阁酒店', '中端、舒适住宿与灵活转换', '中端|性价比|舒适住宿|存量改造|midscale|value for money|affordable|hotel conversion', '以舒适可靠的住宿、亲切服务及灵活转换为核心'],
+    ['Noted Collection', 'Noted Collection', '高端独立酒店、个性化体验', '独立酒店|独特个性|高端精选|保留特色|independent hotel|premium collection|individuality|distinctive hotels', '保留独立酒店的独特身份与个性，提供高品质及富有探索感的住宿体验']
+];
+
+let lang = 'zh', step = 0, maxStep = 0, mode = 'flow', sample = false, activeId = null;
+
+const $ = id => document.getElementById(id), T = (z, e) => lang === 'zh' ? z : e, esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const blank = () => ({ name: '', brand: '', project: '', city: '', location: '', surround: '', strength: '', competition: '', audience: '', position: '', challenge: '', growth: '', photos: [] });
+
+let s = blank(), cards = [];
+
+try {
+    cards = JSON.parse(localStorage.getItem('ihg-cards-v2') || '[]');
+}
+catch (e) { }
+
+;
+
+const names = () => [T('欢迎', 'Welcome'), T('选择品牌', 'Choose a Brand'), T('你的项目', 'Your Project'), T('增长目标', 'Growth Objectives'), T('确认与分析', 'Review & Analyze'), T('匹配卡', 'Match Card')];
+
+const englishDNA = [
+    'Neighborhood stories, locally inspired design and discovery.',
+    'International luxury and destination-led experiences.',
+    'Refined, intimate luxury experiences.',
+    'Business travel, meetings and productive stays.',
+    'Chinese hospitality, dining and social occasions.',
+    'Family-friendly stays and flexible travel experiences.',
+    'Efficient, convenient stays focused on essentials.',
+    'Distinctive experiences and flexible conversion potential.',
+    'Wellness, active living and balanced stays.',
+    'Individual design, dining and social experiences.',
+    'Flexible spaces and extended-stay experiences.',
+    'Comfortable, reliable stays, welcoming service and flexible conversion opportunities.',
+    'Distinctive independent hotels that retain their individuality and offer quality, discovery-led stays.'
+];
+
+function save() { if (mode !== 'flow')
+    return; for (let k in s) {
+    let e = $(k);
+    if (e && k !== 'photos')
+        s[k] = e.value;
+} }
+
+function setLang(l) { save(); lang = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en'; render(); }
+
+function go(n) { mode = 'flow'; step = n; maxStep = Math.max(n, maxStep); render(); window.scrollTo(0, 0); }
+
+const required = ['name', 'project', 'city', 'strength', 'audience', 'growth'];
+
+const cityGroups = [
+    [["直辖市", "Municipalities"], [["北京", "Beijing"], ["上海", "Shanghai"], ["天津", "Tianjin"], ["重庆", "Chongqing"]]],
+    [["河北", "Hebei"], [["石家庄", "Shijiazhuang"], ["唐山", "Tangshan"], ["秦皇岛", "Qinhuangdao"], ["邯郸", "Handan"], ["邢台", "Xingtai"], ["保定", "Baoding"], ["张家口", "Zhangjiakou"], ["承德", "Chengde"], ["沧州", "Cangzhou"], ["廊坊", "Langfang"], ["衡水", "Hengshui"]]],
+    [["山西", "Shanxi"], [["太原", "Taiyuan"], ["大同", "Datong"], ["阳泉", "Yangquan"], ["长治", "Changzhi"], ["晋城", "Jincheng"], ["朔州", "Shuozhou"], ["晋中", "Jinzhong"], ["运城", "Yuncheng"], ["忻州", "Xinzhou"], ["临汾", "Linfen"], ["吕梁", "Lvliang"]]],
+    [["内蒙古", "Inner Mongolia"], [["呼和浩特", "Hohhot"], ["包头", "Baotou"], ["乌海", "Wuhai"], ["赤峰", "Chifeng"], ["通辽", "Tongliao"], ["鄂尔多斯", "Ordos"], ["呼伦贝尔", "Hulunbuir"], ["巴彦淖尔", "Bayannur"], ["乌兰察布", "Ulanqab"]]],
+    [["辽宁", "Liaoning"], [["沈阳", "Shenyang"], ["大连", "Dalian"], ["鞍山", "Anshan"], ["抚顺", "Fushun"], ["本溪", "Benxi"], ["丹东", "Dandong"], ["锦州", "Jinzhou"], ["营口", "Yingkou"], ["阜新", "Fuxin"], ["辽阳", "Liaoyang"], ["盘锦", "Panjin"], ["铁岭", "Tieling"], ["朝阳", "Chaoyang"], ["葫芦岛", "Huludao"]]],
+    [["吉林", "Jilin"], [["长春", "Changchun"], ["吉林", "Jilin City"], ["四平", "Siping"], ["辽源", "Liaoyuan"], ["通化", "Tonghua"], ["白山", "Baishan"], ["松原", "Songyuan"], ["白城", "Baicheng"], ["延吉", "Yanji"]]],
+    [["黑龙江", "Heilongjiang"], [["哈尔滨", "Harbin"], ["齐齐哈尔", "Qiqihar"], ["鸡西", "Jixi"], ["鹤岗", "Hegang"], ["双鸭山", "Shuangyashan"], ["大庆", "Daqing"], ["伊春", "Yichun"], ["佳木斯", "Jiamusi"], ["七台河", "Qitaihe"], ["牡丹江", "Mudanjiang"], ["黑河", "Heihe"], ["绥化", "Suihua"]]],
+    [["江苏", "Jiangsu"], [["南京", "Nanjing"], ["无锡", "Wuxi"], ["徐州", "Xuzhou"], ["常州", "Changzhou"], ["苏州", "Suzhou"], ["南通", "Nantong"], ["连云港", "Lianyungang"], ["淮安", "Huaian"], ["盐城", "Yancheng"], ["扬州", "Yangzhou"], ["镇江", "Zhenjiang"], ["泰州", "Taizhou"], ["宿迁", "Suqian"]]],
+    [["浙江", "Zhejiang"], [["杭州", "Hangzhou"], ["宁波", "Ningbo"], ["温州", "Wenzhou"], ["嘉兴", "Jiaxing"], ["湖州", "Huzhou"], ["绍兴", "Shaoxing"], ["金华", "Jinhua"], ["衢州", "Quzhou"], ["舟山", "Zhoushan"], ["台州", "Taizhou"], ["丽水", "Lishui"], ["义乌", "Yiwu"]]],
+    [["安徽", "Anhui"], [["合肥", "Hefei"], ["芜湖", "Wuhu"], ["蚌埠", "Bengbu"], ["淮南", "Huainan"], ["马鞍山", "Maanshan"], ["淮北", "Huaibei"], ["铜陵", "Tongling"], ["安庆", "Anqing"], ["黄山", "Huangshan"], ["滁州", "Chuzhou"], ["阜阳", "Fuyang"], ["宿州", "Suzhou"], ["六安", "Luan"], ["亳州", "Bozhou"], ["池州", "Chizhou"], ["宣城", "Xuancheng"]]],
+    [["福建", "Fujian"], [["福州", "Fuzhou"], ["厦门", "Xiamen"], ["莆田", "Putian"], ["三明", "Sanming"], ["泉州", "Quanzhou"], ["漳州", "Zhangzhou"], ["南平", "Nanping"], ["龙岩", "Longyan"], ["宁德", "Ningde"]]],
+    [["江西", "Jiangxi"], [["南昌", "Nanchang"], ["景德镇", "Jingdezhen"], ["萍乡", "Pingxiang"], ["九江", "Jiujiang"], ["新余", "Xinyu"], ["鹰潭", "Yingtan"], ["赣州", "Ganzhou"], ["吉安", "Jian"], ["宜春", "Yichun"], ["抚州", "Fuzhou"], ["上饶", "Shangrao"]]],
+    [["山东", "Shandong"], [["济南", "Jinan"], ["青岛", "Qingdao"], ["淄博", "Zibo"], ["枣庄", "Zaozhuang"], ["东营", "Dongying"], ["烟台", "Yantai"], ["潍坊", "Weifang"], ["济宁", "Jining"], ["泰安", "Taian"], ["威海", "Weihai"], ["日照", "Rizhao"], ["临沂", "Linyi"], ["德州", "Dezhou"], ["聊城", "Liaocheng"], ["滨州", "Binzhou"], ["菏泽", "Heze"]]],
+    [["河南", "Henan"], [["郑州", "Zhengzhou"], ["开封", "Kaifeng"], ["洛阳", "Luoyang"], ["平顶山", "Pingdingshan"], ["安阳", "Anyang"], ["鹤壁", "Hebi"], ["新乡", "Xinxiang"], ["焦作", "Jiaozuo"], ["濮阳", "Puyang"], ["许昌", "Xuchang"], ["漯河", "Luohe"], ["三门峡", "Sanmenxia"], ["南阳", "Nanyang"], ["商丘", "Shangqiu"], ["信阳", "Xinyang"], ["周口", "Zhoukou"], ["驻马店", "Zhumadian"], ["济源", "Jiyuan"]]],
+    [["湖北", "Hubei"], [["武汉", "Wuhan"], ["黄石", "Huangshi"], ["十堰", "Shiyan"], ["宜昌", "Yichang"], ["襄阳", "Xiangyang"], ["鄂州", "Ezhou"], ["荆门", "Jingmen"], ["孝感", "Xiaogan"], ["荆州", "Jingzhou"], ["黄冈", "Huanggang"], ["咸宁", "Xianning"], ["随州", "Suizhou"], ["恩施", "Enshi"], ["仙桃", "Xiantao"], ["潜江", "Qianjiang"], ["天门", "Tianmen"]]],
+    [["湖南", "Hunan"], [["长沙", "Changsha"], ["株洲", "Zhuzhou"], ["湘潭", "Xiangtan"], ["衡阳", "Hengyang"], ["邵阳", "Shaoyang"], ["岳阳", "Yueyang"], ["常德", "Changde"], ["张家界", "Zhangjiajie"], ["益阳", "Yiyang"], ["郴州", "Chenzhou"], ["永州", "Yongzhou"], ["怀化", "Huaihua"], ["娄底", "Loudi"], ["吉首", "Jishou"]]],
+    [["广东", "Guangdong"], [["广州", "Guangzhou"], ["深圳", "Shenzhen"], ["珠海", "Zhuhai"], ["汕头", "Shantou"], ["佛山", "Foshan"], ["韶关", "Shaoguan"], ["湛江", "Zhanjiang"], ["茂名", "Maoming"], ["肇庆", "Zhaoqing"], ["惠州", "Huizhou"], ["梅州", "Meizhou"], ["汕尾", "Shanwei"], ["河源", "Heyuan"], ["阳江", "Yangjiang"], ["清远", "Qingyuan"], ["东莞", "Dongguan"], ["中山", "Zhongshan"], ["潮州", "Chaozhou"], ["揭阳", "Jieyang"], ["云浮", "Yunfu"], ["江门", "Jiangmen"]]],
+    [["广西", "Guangxi"], [["南宁", "Nanning"], ["柳州", "Liuzhou"], ["桂林", "Guilin"], ["梧州", "Wuzhou"], ["北海", "Beihai"], ["防城港", "Fangchenggang"], ["钦州", "Qinzhou"], ["贵港", "Guigang"], ["玉林", "Yulin"], ["百色", "Baise"], ["贺州", "Hezhou"], ["河池", "Hechi"], ["来宾", "Laibin"], ["崇左", "Chongzuo"]]],
+    [["海南", "Hainan"], [["海口", "Haikou"], ["三亚", "Sanya"], ["三沙", "Sansha"], ["儋州", "Danzhou"], ["琼海", "Qionghai"], ["文昌", "Wenchang"], ["万宁", "Wanning"], ["东方", "Dongfang"], ["五指山", "Wuzhishan"]]],
+    [["四川", "Sichuan"], [["成都", "Chengdu"], ["自贡", "Zigong"], ["攀枝花", "Panzhihua"], ["泸州", "Luzhou"], ["德阳", "Deyang"], ["绵阳", "Mianyang"], ["广元", "Guangyuan"], ["遂宁", "Suining"], ["内江", "Neijiang"], ["乐山", "Leshan"], ["南充", "Nanchong"], ["眉山", "Meishan"], ["宜宾", "Yibin"], ["广安", "Guangan"], ["达州", "Dazhou"], ["雅安", "Yaan"], ["巴中", "Bazhong"], ["资阳", "Ziyang"], ["西昌", "Xichang"], ["康定", "Kangding"], ["马尔康", "Maerkang"]]],
+    [["贵州", "Guizhou"], [["贵阳", "Guiyang"], ["六盘水", "Liupanshui"], ["遵义", "Zunyi"], ["安顺", "Anshun"], ["毕节", "Bijie"], ["铜仁", "Tongren"], ["凯里", "Kaili"], ["都匀", "Duyun"], ["兴义", "Xingyi"]]],
+    [["云南", "Yunnan"], [["昆明", "Kunming"], ["曲靖", "Qujing"], ["玉溪", "Yuxi"], ["保山", "Baoshan"], ["昭通", "Zhaotong"], ["丽江", "Lijiang"], ["普洱", "Puer"], ["临沧", "Lincang"], ["大理", "Dali"], ["景洪", "Jinghong"], ["楚雄", "Chuxiong"], ["蒙自", "Mengzi"], ["文山", "Wenshan"], ["芒市", "Mangshi"], ["香格里拉", "Shangri-La"]]],
+    [["西藏", "Tibet"], [["拉萨", "Lhasa"], ["日喀则", "Shigatse"], ["昌都", "Chamdo"], ["林芝", "Nyingchi"], ["山南", "Shannan"], ["那曲", "Nagqu"]]],
+    [["陕西", "Shaanxi"], [["西安", "Xian"], ["铜川", "Tongchuan"], ["宝鸡", "Baoji"], ["咸阳", "Xianyang"], ["渭南", "Weinan"], ["延安", "Yanan"], ["汉中", "Hanzhong"], ["榆林", "Yulin"], ["安康", "Ankang"], ["商洛", "Shangluo"]]],
+    [["甘肃", "Gansu"], [["兰州", "Lanzhou"], ["嘉峪关", "Jiayuguan"], ["金昌", "Jinchang"], ["白银", "Baiyin"], ["天水", "Tianshui"], ["武威", "Wuwei"], ["张掖", "Zhangye"], ["平凉", "Pingliang"], ["酒泉", "Jiuquan"], ["庆阳", "Qingyang"], ["定西", "Dingxi"], ["陇南", "Longnan"], ["敦煌", "Dunhuang"], ["临夏", "Linxia"], ["合作", "Hezuo"]]],
+    [["青海", "Qinghai"], [["西宁", "Xining"], ["海东", "Haidong"], ["格尔木", "Golmud"], ["德令哈", "Delingha"], ["玉树", "Yushu"]]],
+    [["宁夏", "Ningxia"], [["银川", "Yinchuan"], ["石嘴山", "Shizuishan"], ["吴忠", "Wuzhong"], ["固原", "Guyuan"], ["中卫", "Zhongwei"]]],
+    [["新疆", "Xinjiang"], [["乌鲁木齐", "Urumqi"], ["克拉玛依", "Karamay"], ["吐鲁番", "Turpan"], ["哈密", "Hami"], ["喀什", "Kashgar"], ["阿克苏", "Aksu"], ["和田", "Hotan"], ["伊宁", "Yining"], ["库尔勒", "Korla"], ["昌吉", "Changji"], ["博乐", "Bole"], ["塔城", "Tacheng"], ["阿勒泰", "Altay"], ["石河子", "Shihezi"]]],
+];
+
+function cityField() { return `<div><label for="city">${T('所在城市', 'City')}<span class="req"> *</span></label><select id="city" required><option value="" disabled ${!s.city ? 'selected' : ''}>${T('请选择城市', 'Select a city')}</option>${cityGroups.map(([g, cs]) => `<optgroup label="${T(...g)}">${cs.map(([z, e]) => `<option value="${T(z, e)}" ${s.city === z || s.city === e ? 'selected' : ''}>${T(z, e)}</option>`).join('')}</optgroup>`).join('')}</select></div>`; }
+
+function field(k, z, e, pz, pe, area = false, wide = false) { return `<div class="${wide ? 'wide' : ''}"><label for="${k}">${T(z, e)}${required.includes(k) ? '<span class="req"> *</span>' : ''}</label>${area ? `<textarea id="${k}" ${required.includes(k) ? 'required' : ''} placeholder="${T(pz, pe)}">${esc(s[k])}</textarea>` : `<input id="${k}" ${required.includes(k) ? 'required' : ''} placeholder="${T(pz, pe)}" value="${esc(s[k])}">`}</div>`; }
+
+function intro(z, e, dz, de) { return `<div class="eyebrow">${T('增长助手', 'Growth assistant')}</div><h1>${T(z, e).replace(/[。.]+$/, '')}</h1><p class="sub">${T(dz, de)}</p>`; }
+
+function actions(z = '继续', e = 'Continue') { return `<div class="actions">${step ? `<button class="secondary" onclick="save();go(step-1)">${T('返回', 'Back')}</button>` : ''}<button class="primary" onclick="next()">${T(z, e)} →</button>${step === 0 ? `<button class="secondary" onclick="demo()">${T('查看示例匹配卡', 'View sample Match Card')}</button>` : ''}</div><div class="error" id="err" role="alert"></div>`; }
+
+function next() { save(); if (step === 0 && !s.name.trim())
+    return $('err').textContent = T('请输入姓名。', 'Please enter your name.'); if (step === 1 && !s.brand)
+    return $('err').textContent = T('请选择品牌或智能推荐。', 'Choose a brand or select Recommend a brand.'); if (step === 2 && (!s.project.trim() || !s.city.trim() || !s.strength.trim()))
+    return $('err').textContent = T('请填写所有必填项目资料。', 'Complete all required project fields.'); if (step === 3 && (!s.audience.trim() || !s.growth.trim()))
+    return $('err').textContent = T('请填写核心客群及增长方向。', 'Enter target guests and growth direction.'); go(step + 1); }
+
+function selectBrand(v) { s.brand = v; render(); }
+
+function resetSession() { if (mode === 'flow' && step !== 0 && !confirm(T('开始新分析？当前未保存的输入将被清除。', 'Start a new analysis? Unsaved inputs will be cleared.')))
+    return; s = blank(); sample = false; activeId = null; maxStep = 0; go(0); }
+
+function render() { for (let [id, z, e] of [['teamlabel', '大中华区 · 发展团队', 'Greater China · Growth Team'], ['worklabel', 'AI 技能工作台', 'AI Skill Workspace'], ['sessionlabel', '当前分析', 'Current analysis'], ['librarybtn', '我的匹配卡', 'My Match Cards'], ['tagline', '从品牌价值出发，发现项目增长可能。', 'From Brand Identity to Destination Opportunity.'], ['newlabel', '新建分析', 'New analysis'], ['skilllabel', '增长洞察 | AI 技能', 'Growth Intelligence | AI Skill'], ['statuslabel', '本地演示', 'Local demo']])
+    $(id).textContent = T(z, e); $('zh').classList.toggle('active', lang === 'zh'); $('en').classList.toggle('active', lang === 'en'); $('steps').innerHTML = names().map((n, i) => `<button class="step ${mode === 'flow' && i === step ? 'active' : ''}" ${mode !== 'flow' || i > step ? 'disabled' : ''} onclick="save();go(${i})"><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="steptext">${n}</span></button>`).join(''); let h = ''; if (mode === 'library') {
+    h = intro('我的匹配卡', 'My Match Cards', '查看保存在当前浏览器中的分析成果。', 'Review analyses saved in this browser.') + cards.map(c => `<button class="librarycard" onclick="openCard('${c.id}')"><strong>${esc(c.data.project)}</strong><p class="sub">${esc(c.data.city)} · ${esc(c.data.name)} · ${esc(c.date)}</p></button>`).join('') + (!cards.length ? `<p class="notice">${T('暂无已保存的匹配卡。', 'No saved Match Cards yet.')}</p>` : '') + `<button class="primary" onclick="resetSession()">${T('新建分析', 'New analysis')}</button> <button class="secondary" onclick="go(step)">${T('返回当前分析', 'Return to analysis')}</button>`;
+}
+else if (mode === 'sample' || mode === 'saved') {
+    h = poster(mode === 'sample' ? sampleData() : cards.find(c => c.id === activeId).data, true);
+}
+else if (step === 0) {
+    h = intro('发现下一个增长机会。', 'Discover the next growth opportunity.', '欢迎使用 IHG 增长卡生成器。探索品牌与项目之间的连接，发现差异化价值。', 'Welcome to the IHG Growth Card Generator. Explore the connection between your brand and project.') + `<div class="fields">${field('name', '你的姓名', 'Your name', '请输入姓名', 'Enter your name', false, true)}</div>` + actions('开始分析', 'Start analysis') + `<div class="hero"><small>${T('上海外滩英迪格酒店', 'Hotel Indigo Shanghai On The Bund')}</small></div>`;
+}
+else if (step === 1) {
+    h = intro('选择品牌', 'Choose a Brand', '选择意向品牌，或由系统根据项目资料推荐。', 'Choose your intended brand or let the system recommend one.') + `<div class="brandgrid" role="group" aria-label="Brand selection"><span class="req brandrequired">${T('品牌选择', 'Brand selection')} *</span><button class="brand auto ${s.brand === 'auto' ? 'selected' : ''}" onclick="selectBrand('auto')"><strong>${T('智能推荐品牌', 'Recommend a brand')}</strong></button>${brands.map((b, i) => `<button class="brand ${s.brand === b[0] ? 'selected' : ''}" onclick="selectBrand('${b[0]}')"><div class="brandlogo" style="background:${brandColors[i]}"><img src="${logoAssets[i]}" alt="${esc(b[0])}"></div><span class="brandname">${esc(b[0])}</span><span>${esc(b[1])}</span></button>`).join('')}</div>` + actions();
+}
+else if (step === 2) {
+    h = intro('你的项目', 'Your Project', '请填写项目背景。项目名称、所在城市及项目优势为必填项。', 'Provide project context. Project name, city and project strengths are required.') + `<div class="fields">${field('project', '项目名称', 'Project name', '例如：AN 899', 'e.g. AN 899')}${cityField()}${field('location', '项目所在地介绍', 'Location context', '区域文化、发展背景等', 'Local culture and development context', true, true)}${field('surround', '周边商业、交通、景点及客源', 'Surroundings and demand', '商圈、交通节点、客流特征', 'Commercial areas, transit and visitor flows', true)}${field('strength', '项目特点与优势', 'Project strengths', '建筑、区位、资产特色', 'Building, location and asset characteristics', true)}${field('competition', '周边酒店及竞争品牌', 'Competitive landscape', '已知的酒店及竞争环境', 'Known hotels and competitors', true, true)}<div class="wide"><label>${T('项目现场或周边图片（最多 3 张）', 'Project or surroundings photos (up to 3)')}</label><input type="file" accept="image/*" multiple onchange="upload(this.files)"><div class="preview" id="previews">${s.photos.map(p => `<img src="${p}" alt="">`).join('')}</div></div></div>` + actions();
+}
+else if (step === 3) {
+    h = intro('增长目标', 'Growth Objectives', '明确项目希望实现的商业目标。', 'Define the commercial outcomes for your project.') + `<div class="fields">${field('audience', '核心客群', 'Target guests', '例如：文化探索者、商务客群', 'e.g. cultural explorers, business travelers', true)}${field('position', '市场定位', 'Market positioning', '例如：城市精品生活方式酒店', 'e.g. urban lifestyle boutique hotel', true)}${field('challenge', '挑战或机会', 'Challenges or opportunities', '例如：周边同质化竞争', 'e.g. undifferentiated local competition', true)}${field('growth', '增长方向', 'Growth direction', '例如：休闲、商务、长住、餐饮、会议', 'e.g. leisure, business, extended stay, dining, meetings', true)}</div>` + actions('确认项目简报', 'Review project brief');
+}
+else if (step === 4) {
+    h = intro('确认分析方向', 'Review & Analyze', '请检查项目简报，再生成匹配卡。', 'Review your brief before generating the Match Card.') + `<div class="review">${[['参与者', 'Participant', s.name], ['品牌', 'Brand', s.brand === 'auto' ? T('智能推荐', 'Recommend a brand') : s.brand], ['项目', 'Project', s.project], ['城市', 'City', s.city], ['所在地', 'Location', s.location], ['周边', 'Surroundings', s.surround], ['优势', 'Strengths', s.strength], ['竞争', 'Competition', s.competition], ['客群', 'Guests', s.audience], ['定位', 'Positioning', s.position], ['挑战', 'Challenges', s.challenge], ['增长', 'Growth', s.growth]].map(([z, e, v]) => `<div><b>${T(z, e)}</b><span>${esc(v || T('未填写', 'Not provided'))}</span></div>`).join('')}</div><p class="notice">${T('本地规则生成的分析草稿，非实时 AI 或市场研究。', 'Local rule-based draft, not live AI or verified market research.')}</p><div class="actions"><button class="secondary" onclick="go(3)">${T('返回', 'Back')}</button><button class="primary" onclick="analyze()">${T('生成匹配卡', 'Generate Match Card')}</button></div>`;
+}
+else
+    h = poster(s, false); $('screen').innerHTML = h; }
+
+async function upload(files) { save(); s.photos = []; for (let f of Array.from(files).slice(0, 3)) {
+    if (!f.type.startsWith('image/'))
+        continue;
+    let url = await new Promise(r => { let a = new FileReader(); a.onload = () => r(a.result); a.readAsDataURL(f); });
+    s.photos.push(url);
+} render(); }
+
+function recommend(d) { if (d.brand !== 'auto')
+    return brands.findIndex(b => b[0] === d.brand); let txt = Object.values(d).filter(x => typeof x === 'string').join(' ').toLowerCase(), scores = brands.map(b => b[3].split('|').filter(k => txt.includes(k.toLowerCase())).length); return Math.max(...scores) > 0 ? scores.indexOf(Math.max(...scores)) : -1; }
+
+function analyze() { mode = 'analyzing'; $('screen').innerHTML = intro('正在整理项目洞察', 'Synthesizing project insights', '正在匹配品牌特征与项目需求。', 'Connecting brand characteristics and project needs.') + `<div class="loadline" style="background:#cad4da;margin-left:0"></div>`; setTimeout(() => { if (mode !== 'analyzing')
+    return; go(5); store(); }, 1100); }
+
+function poster(d, readonly) { let i = recommend(d), b = brands[i], a = d.audience || T('待验证客群', 'Potential guests'), st = d.strength || T('待补充的项目优势', 'Project strengths to be confirmed'), g = d.growth || T('产品及合作机会', 'Product and partnership opportunities'), loc = d.location || d.city; let blocks = [['品牌基因', 'The Brand DNA', b ? T(b[4], englishDNA[i]) : T('资料不足，需进一步确认品牌。', 'More context is needed to recommend a brand.')], ['目的地机会', 'The Destination Opportunity', T(`结合${loc}与${d.surround || '周边环境'}，探索${a}需求。`, `Explore demand from ${a} in ${loc}, considering ${d.surround || 'local surroundings'}.`)], ['品牌与目的地契合', 'The Brand × Destination Match', T(`结合${st}，验证品牌体验与目标客群的契合度。`, `Test how the brand experience aligns with ${st} and target guests.`)], ['差异化价值', 'The Differentiation', T(`围绕${d.position || '市场定位'}，将${st}转化为宾客体验，并验证竞争优势。`, `Translate ${st} into guest experiences aligned with ${d.position || 'market positioning'}, and validate competitive advantage.`)], ['增长机会', 'The Growth Opportunity', T(`1. 围绕${a}设计体验。 2. 测试${g}的商业场景。 3. 探索本地合作与营销。`, `1. Design experiences for ${a}. 2. Test commercial opportunities in ${g}. 3. Explore local partnerships and marketing.`)]]; return `<div class="resultintro">${intro(mode === 'sample' ? '示例匹配卡' : '品牌 × 目的地匹配卡', mode === 'sample' ? 'Sample Match Card' : 'Brand × Destination Match Card', '分析草稿 · 供团队讨论及验证。', 'Draft analysis for team discussion and validation.')}</div><article class="poster" id="poster"><div class="posterhead"><div class="eyebrow">${T('IHG · 品牌 × 目的地匹配卡', 'IHG · Brand × Destination Match Card')}</div><h2>${esc(b ? T(b[1], b[0]) : T('品牌待确认', 'Brand to be confirmed'))} × ${esc(d.project)}</h2><div>${esc(d.city)} · ${esc(d.name)}</div></div><div class="posterphoto" ${d.photos.length ? `style="background-image:url('${d.photos[0]}')"` : ''}>${d.photos.length ? T('项目图片', 'Project image') : T('参考图片 · 上海外滩英迪格酒店', 'Reference · Hotel Indigo Shanghai On The Bund')}</div><div class="posterbody">${blocks.map(([z, e, v], j) => `<section class="block ${j === 4 ? 'wide' : ''}"><div class="eyebrow">0${j + 1}</div><h3>${T(z, e)}</h3><p>${esc(v)}</p></section>`).join('')}<section class="bigidea"><div class="eyebrow">${T('一句话项目定位', 'BIG IDEA')}</div><p>${esc(T(`${d.city} · 以项目特色连接${a}，创造差异化体验。`, `${d.city}: Connecting project strengths with ${a} through distinctive experiences.`))}</p></section></div><div class="foot">${T('IHG 发展团队 · 概念原型', 'IHG Growth Team · Prototype')}<span>${T('待验证的机会假设', 'Unverified opportunity hypotheses')}</span></div></article><div class="actions"><button class="primary" onclick="savePDF(this)">${T('保存为 PDF', 'Save as PDF')}</button>${readonly ? `<button class="secondary" onclick="${mode === 'sample' ? 'go(step)' : 'library()'}">${T('返回', 'Back')}</button>` : `<button class="secondary" onclick="store(true)">${T('保存匹配卡', 'Save Match Card')}</button><button class="secondary" onclick="go(4)">${T('编辑输入', 'Edit inputs')}</button>`}<span id="savedmsg" class="sub"></span></div>`; }
+
+async function savePDF(btn) { const old = btn.textContent; btn.disabled = true; btn.textContent = T('正在导出…', 'Exporting…'); try {
+    await document.fonts.ready;
+    const el = $('poster');
+    const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+    const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const ratio = Math.min(194 / canvas.width, 281 / canvas.height);
+    const w = canvas.width * ratio, h = canvas.height * ratio;
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', (210 - w) / 2, 8, w, h);
+    pdf.save('IHG-Match-Card.pdf');
+}
+catch (e) {
+    alert(T('PDF 导出失败，请检查网络连接后重试。', 'PDF export failed. Check your internet connection and try again.'));
+}
+finally {
+    btn.disabled = false;
+    btn.textContent = old;
+} }
+
+function store(show = false) { let id = activeId || String(Date.now()); activeId = id; let c = { id, data: JSON.parse(JSON.stringify(s)), date: new Date().toLocaleDateString('zh-CN') }; cards = [c, ...cards.filter(x => x.id !== id)]; let msg = T('已保存', 'Saved'); try {
+    localStorage.setItem('ihg-cards-v2', JSON.stringify(cards));
+}
+catch (e) {
+    msg = T('浏览器存储不足，仅本次会话可用。', 'Browser storage unavailable; saved for this session only.');
+} if ($('savedmsg'))
+    $('savedmsg').textContent = msg; }
+
+function library() { save(); mode = 'library'; render(); }
+
+function openCard(id) { mode = 'saved'; activeId = id; render(); }
+
+function sampleData() { return { ...blank(), name: T('示例', 'Demo'), brand: 'Hotel Indigo', project: 'AN 899', city: T('上海', 'Shanghai'), location: T('历史文化街区（假设）', 'Historic cultural district (hypothetical)'), surround: T('商业街区与文化景点', 'Commercial streets and cultural attractions'), strength: T('历史建筑改造与在地文化', 'Heritage building conversion and local culture'), audience: T('城市文化探索者', 'Urban cultural explorers'), position: T('精品生活方式酒店', 'Boutique lifestyle hotel'), growth: T('文化体验、餐饮及本地合作', 'Cultural experiences, dining and local partnerships') }; }
+
+function demo() { save(); mode = 'sample'; render(); }
+
+render();
+
+setTimeout(() => $('loader').classList.add('hide'), 1000);
+
+</script>
+</body>
+</html>
