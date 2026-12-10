@@ -945,6 +945,188 @@ h1,h2,h3 {
   }
 }
 
+
+/* ===== Live project brief, validation and card reveal ===== */
+@media screen and (min-width:761px) { .shell > aside { gap:18px; } }
+#liveBrief { border-top:1px solid #ccd5d9; padding-top:14px; min-width:0; }
+#liveBrief summary { display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; list-style:none; font-size:11px; font-weight:500; color:var(--navy); }
+#liveBrief summary::-webkit-details-marker { display:none; }
+#liveBrief summary:after { content:'+'; font-size:17px; font-weight:400; line-height:1; flex:none; }
+#liveBrief[open] summary:after { content:'−'; }
+.brief-summary-text { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.brief-percent { font-variant-numeric:tabular-nums; color:var(--muted); }
+.brief-meter { height:4px; background:#d5dee2; margin:12px 0 14px; overflow:hidden; }
+.brief-meter span { display:block; height:100%; background:var(--navy); }
+.brief-project { font-size:18px; font-weight:500; line-height:1.35; margin:0 0 5px; overflow-wrap:anywhere; }
+.brief-city { font-size:11px; color:var(--muted); margin:0 0 10px; overflow-wrap:anywhere; }
+.brief-brand { padding:8px 10px; color:#fff; background:var(--navy); font-size:12px; font-weight:500; overflow-wrap:anywhere; }
+.brief-fields { margin:10px 0 0; display:grid; gap:9px; }
+.brief-fields dt { color:var(--muted); font-size:10px; font-weight:500; }
+.brief-fields dd { margin:2px 0 0; font-size:12px; line-height:1.5; overflow-wrap:anywhere; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.brief-count { font-size:10px; color:var(--muted); margin:10px 0 0; line-height:1.5; }
+.step.done .num { color:#46735f; font-weight:600; }
+.field-invalid { border:1px solid #b4232c!important; background:#fff5f4!important; outline:2px solid #b4232c30; outline-offset:1px; }
+.brandgrid.field-invalid { padding:10px; }
+.field-error { color:#a52a32; font-size:11px; line-height:1.5; margin:6px 0 0; }
+.brandgrid > .field-error { grid-column:1/-1; margin:0; }
+.reveal-intro { margin:0 0 25px; }
+.reveal-card { position:relative; min-height:390px; border-radius:6px; overflow:hidden; color:#fff; background:var(--card-bg); box-shadow:0 14px 36px #10283f22; }
+.reveal-visual { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+.reveal-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.43) 0%,rgba(var(--card-rgb),.22) 24%,rgba(var(--card-rgb),.77) 53%,var(--card-bg) 96%); }
+.reveal-inner { position:relative; padding:28px clamp(20px,5vw,46px) 32px; display:flex; flex-direction:column; min-height:390px; justify-content:flex-end; gap:21px; }
+.reveal-top { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:auto; padding-bottom:55px; }
+.reveal-kicker { font-size:10px; letter-spacing:1.6px; line-height:1.5; font-weight:500; }
+.reveal-replay { background:#0002; border:1px solid #ffffff55; color:#fff; opacity:.72; padding:8px; border-radius:50%; width:36px; height:36px; display:grid; place-items:center; flex:none; }
+.reveal-replay:hover { opacity:1; }
+.reveal-replay svg { width:17px; height:17px; }
+.reveal-title { font-size:clamp(29px,4vw,49px); font-weight:500; line-height:1.16; margin:0; letter-spacing:-.5px; overflow-wrap:anywhere; word-break:normal; }
+.reveal-title span { font-weight:300; color:var(--card-accent); }
+.reveal-idea { border-top:1px solid #ffffff55; border-bottom:1px solid #ffffff55; padding:15px 0; }
+.reveal-idea p { margin:6px 0 0; font-size:clamp(18px,2.4vw,25px); line-height:1.5; font-weight:400; overflow-wrap:anywhere; }
+.reveal-person { display:flex; align-items:center; gap:13px; min-width:0; }
+.reveal-person .avatar-display { --avatar-size:68px; }
+.reveal-person strong { display:block; font-size:20px; font-weight:500; overflow-wrap:anywhere; }
+.reveal-person .gc-role { color:var(--card-accent); font-size:12px; display:block; margin-top:4px; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  button:not(:disabled):hover { animation:button-hover .18s ease-out both; }
+  @keyframes button-hover { from { transform:translateY(0); } to { transform:translateY(-1.5px); } }
+}
+
+@media(max-width:760px) {
+  #liveBrief { padding-top:8px; margin-top:7px; }
+  #liveBrief summary { font-size:11px; padding:2px 0; }
+  .brief-fields { grid-template-columns:1fr 1fr; }
+  .brief-meter { margin:8px 0 9px; }
+  .reveal-inner { padding:22px 20px 25px; min-height:360px; gap:17px; }
+  .reveal-card { min-height:360px; }
+  .reveal-top { padding-bottom:40px; }
+  .reveal-person .avatar-display { --avatar-size:58px; }
+}
+/* Off-screen full poster for PNG download directly from the reveal. */
+.export-stage { position:absolute; left:-12000px; top:0; pointer-events:none; }
+
+
+/* ===== Fixed navigation and cinematic, personalised Match Card reveal ===== */
+@media screen and (min-width:761px) {
+  .shell > aside { position:fixed; left:0; top:82px; bottom:auto; width:290px; height:calc(100vh - 82px); height:calc(100dvh - 82px); align-self:auto; overflow-y:auto; overscroll-behavior-y:contain; }
+  .shell > main { grid-column:2; }
+}
+@media screen and (max-width:760px) {
+  .shell > aside { position:sticky; top:70px; }
+}
+.reveal-card { isolation:isolate; }
+.reveal-title .reveal-brand, .reveal-title .reveal-project { display:inline-block; max-width:100%; color:inherit; }
+.reveal-title .reveal-brand { font-weight:500; }
+.reveal-title .reveal-project { font-weight:300; }
+.reveal-opening { position:absolute; inset:0; z-index:3; display:none; align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:58px 24px; gap:10px; pointer-events:none; background:linear-gradient(180deg,rgba(var(--card-rgb),.25),rgba(var(--card-rgb),.84)); }
+.reveal-opening .avatar-display { --avatar-size:104px; }
+.reveal-opening-name { font-size:clamp(29px,4.5vw,48px); font-weight:500; line-height:1.15; overflow-wrap:anywhere; max-width:100%; }
+.reveal-opening-role { color:var(--card-accent); font-size:clamp(14px,2vw,19px); letter-spacing:.6px; }
+.reveal-top { position:relative; z-index:5; }
+.reveal-tools { display:flex; gap:9px; align-items:center; flex:none; }
+.reveal-skip { display:none; color:#fff; background:#0003; border:1px solid #ffffff65; border-radius:3px; font-size:11px; padding:7px 10px; white-space:nowrap; }
+.reveal-progress { display:none; position:absolute; left:0; bottom:0; height:3px; width:100%; z-index:5; background:#ffffff24; pointer-events:none; }
+.reveal-progress span { display:block; height:100%; background:var(--card-accent); transform-origin:left; }
+.reveal-card.revealing { animation:none; }
+.reveal-card.revealing .reveal-inner { animation:none; }
+.reveal-card.revealing .reveal-opening { display:flex; animation:film-opening 2.05s ease both; }
+.reveal-card.revealing .reveal-opening .avatar-display { animation:film-portrait 1.45s cubic-bezier(.2,.75,.2,1) both; }
+.reveal-card.revealing .reveal-opening-name { animation:film-detail .65s .35s ease both; }
+.reveal-card.revealing .reveal-opening-role { animation:film-detail .65s .55s ease both; }
+.reveal-card.revealing .reveal-visual { animation:film-camera 5.6s cubic-bezier(.16,.6,.3,1) both; }
+.reveal-card.revealing .reveal-shade { animation:film-shade 2.6s ease both; }
+.reveal-card.revealing .reveal-brand { animation:film-detail .75s 1.75s cubic-bezier(.2,.75,.2,1) both; }
+.reveal-card.revealing .reveal-cross { display:inline-block; animation:film-detail .55s 2.05s ease both; }
+.reveal-card.revealing .reveal-project { animation:film-detail .75s 2.25s cubic-bezier(.2,.75,.2,1) both; }
+.reveal-card.revealing .reveal-idea { animation:film-detail .8s 3s cubic-bezier(.2,.75,.2,1) both; }
+.reveal-card.revealing .reveal-idea p { animation:film-detail .85s 3.35s cubic-bezier(.2,.75,.2,1) both; }
+.reveal-card.revealing .reveal-person { animation:film-detail .8s 4.25s cubic-bezier(.2,.75,.2,1) both; }
+.reveal-card.revealing .reveal-skip { display:block; }
+.reveal-card.revealing .reveal-progress { display:block; }
+.reveal-card.revealing .reveal-progress span { animation:film-progress 5.6s linear both; }
+@keyframes film-opening { 0% { opacity:0; } 13%,72% { opacity:1; } 100% { opacity:0; visibility:hidden; } }
+@keyframes film-portrait { from { opacity:0; transform:scale(.85); } 50%,100% { opacity:1; transform:scale(1); } }
+@keyframes film-camera { from { transform:scale(1.15); } to { transform:scale(1); } }
+@keyframes film-shade { 0%,38% { opacity:.55; } 100% { opacity:1; } }
+@keyframes film-detail { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes film-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@media(max-width:760px) { .reveal-opening .avatar-display { --avatar-size:86px; } .reveal-tools { gap:6px; } .reveal-skip { font-size:10px; padding:6px 7px; } }
+@media(prefers-reduced-motion:reduce) { .reveal-card.revealing * { animation:none !important; } .reveal-card.revealing .reveal-opening,.reveal-card.revealing .reveal-progress,.reveal-card.revealing .reveal-skip { display:none; } }
+
+
+/* ===== Fit workspace navigation to the viewport; next-step reveal ===== */
+@media screen and (min-width:761px) {
+  .shell > aside { padding:16px 18px; gap:10px; overflow:hidden; overscroll-behavior:auto; }
+  .shell > aside .profile-sidebar { padding:3px 2px 7px; }
+  .shell > aside .profile-sidebar .avatar-display { --avatar-size:42px; }
+  .shell > aside #librarybtn,.shell > aside .asidebottom .secondary { padding:8px 10px; font-size:12px; }
+  .shell > aside .steps { gap:3px; }
+  .shell > aside .step { padding:8px 9px; font-size:12px; line-height:1.3; }
+  .shell > aside #liveBrief { padding-top:9px; }
+  .shell > aside .brief-meter { margin:7px 0 8px; }
+  .shell > aside .brief-project { font-size:15px; margin:0 0 3px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .shell > aside .brief-city { margin:0 0 5px; line-height:1.4; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .shell > aside .brief-brand { padding:5px 8px; line-height:1.4; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .shell > aside .brief-fields { margin:7px 0 0; gap:4px; }
+  .shell > aside .brief-fields > div { display:grid; grid-template-columns:74px minmax(0,1fr); gap:6px; align-items:baseline; }
+  .shell > aside .brief-fields dt { font-size:10px; white-space:normal; line-height:1.35; }
+  .shell > aside .brief-fields dd { margin:0; font-size:11px; -webkit-line-clamp:1; line-height:1.4; }
+  .shell > aside .brief-count { margin:6px 0 0; }
+  .shell > aside .asidebottom { padding-top:9px; }
+  .shell > aside .asidebottom .eyebrow { font-size:9px; letter-spacing:1px; }
+  .shell > aside .asidebottom .sub { margin:5px 0 8px; font-size:11px; line-height:1.4; }
+}
+@media screen and (min-width:761px) and (max-height:820px) {
+  .shell > aside { padding:12px 16px; gap:7px; }
+  .shell > aside .asidebottom > .eyebrow,.shell > aside .asidebottom > .sub { display:none; }
+  .shell > aside .asidebottom .secondary { width:100%; }
+  .shell > aside .step { padding:7px 8px; }
+}
+@media screen and (min-width:761px) and (max-height:680px) {
+  .shell > aside { padding:10px 14px; gap:6px; }
+  .shell > aside .step { padding:6px 7px; }
+  .shell > aside .brief-fields,.shell > aside .brief-count { display:none; }
+  .shell > aside #liveBrief summary:after { content:'↗'; font-size:13px; }
+}
+@media screen and (min-width:761px) and (max-height:535px) {
+  .shell > aside { padding:8px 12px; gap:5px; }
+  .shell > aside #sessionlabel,.shell > aside #briefBody { display:none; }
+  .shell > aside .profile-sidebar .avatar-display { --avatar-size:32px; }
+  .shell > aside .steps { grid-template-columns:1fr 1fr; gap:3px; }
+  .shell > aside .step { padding:5px 4px; gap:4px; font-size:10px; white-space:normal; min-height:29px; }
+  .shell > aside .steptext { white-space:normal; word-break:normal; }
+  .shell > aside #librarybtn,.shell > aside .asidebottom .secondary { padding:5px 8px; }
+  .shell > aside .asidebottom { padding-top:5px; }
+}
+@media screen and (max-width:760px) {
+  .shell > aside { overflow:visible; max-height:none; padding:7px 12px; }
+  .shell > aside #librarybtn { padding:5px 10px; font-size:11px; }
+  .shell > aside .profile-sidebar { margin-bottom:3px; padding:0 0 4px; }
+  .shell > aside .profile-sidebar .avatar-display { --avatar-size:34px; }
+  .shell > aside .step { padding:7px 8px; }
+  .shell > aside #liveBrief { padding-top:5px; margin-top:4px; }
+  .shell > aside #liveBrief summary:after { content:'↗'; font-size:13px; }
+  .shell > aside #briefBody { display:none; }
+}
+.brief-dialog { width:min(460px,calc(100% - 28px)); max-height:85dvh; overflow:auto; border:1px solid var(--line); border-radius:6px; background:#f5f6f4; color:var(--ink); padding:22px; box-shadow:0 16px 60px #10283f40; }
+.brief-dialog::backdrop { background:#0a1c2e88; }
+.brief-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; }
+.brief-dialog-head h2 { font-size:19px; margin:0; }
+.brief-dialog-head button { padding:5px 10px; }
+.brief-dialog .brief-fields { grid-template-columns:1fr; }
+.brief-dialog .brief-fields dd { display:block; overflow-wrap:anywhere; white-space:pre-wrap; }
+/* A dedicated, non-blocking overlay in the photograph, not over the insight text. */
+.reveal-next { position:relative; z-index:4; align-self:center; width:min(100%,460px); text-align:center; padding:0; margin:0 auto; }
+.reveal-next .primary { display:flex; align-items:center; justify-content:center; gap:14px; width:100%; min-height:54px; padding:13px 16px; background:#fff; color:var(--card-bg); border:1px solid #fff; border-radius:4px; font-size:clamp(16px,2vw,21px); font-weight:600; box-shadow:0 6px 24px #0005; }
+.reveal-next .primary:hover { background:#f5f2eb; }
+.reveal-next .next-label { display:block; margin-bottom:8px; font-size:10px; letter-spacing:1.5px; font-weight:500; text-shadow:0 1px 5px #000; }
+.reveal-top { padding-bottom:8px; }
+.reveal-card.revealing .reveal-next { visibility:hidden; pointer-events:none; }
+.reveal-card:not(.revealing) .reveal-next { animation:next-appear .35s ease-out both; }
+@keyframes next-appear { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) { .reveal-card:not(.revealing) .reveal-next { animation:none; } }
+@media(max-width:760px) { .reveal-next .primary { min-height:46px; font-size:16px; } .reveal-top { padding-bottom:4px; } }
+
 </style>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
   </script>
@@ -987,6 +1169,7 @@ h1,h2,h3 {
   </button>
   <nav class="steps" id="steps">
   </nav>
+  <details id="liveBrief"><summary></summary><div id="briefBody"></div></details>
   <div class="asidebottom">
     <div class="eyebrow">AI Growth Card Generator</div>
     <p class="sub">
@@ -1176,7 +1359,8 @@ async function uploadProfilePhoto(file) {
 function applyProfile() { s.name=profile.name.trim(); s.profile=normalizeProfile(profile); }
 function finishProfile() {
     if(profileUploading)return;
-    if(!profile.name.trim()){profileMessage=T('请输入姓名。','Please enter your name.');if($('err'))$('err').textContent=profileMessage;if($('name'))$('name').focus();return;}
+    if(!profile.name.trim()){profileMessage=validationMessage('name');flagMissing(['name']);return;}
+    clearFieldError('name');
     profile=normalizeProfile({...profile,name:profile.name.trim()});profileSaved=true;profileMessage='';
     try { localStorage.setItem(profileKey,JSON.stringify(profile)); } catch(e) { alert(T('浏览器存储不可用，档案仅在本次会话保留。','Browser storage is unavailable. Your profile is kept for this session only.')); }
     applyProfile();const resume=profileResume;profileResume=null;
@@ -1214,6 +1398,88 @@ function setLang(l) { save(); lang = l; document.documentElement.lang = l === 'z
 function go(n) { mode = 'flow'; step = n; maxStep = Math.max(n, maxStep); render(); window.scrollTo(0, 0); }
 
 const required = ['name', 'project', 'city', 'strength', 'audience', 'growth'];
+const requiredByStep = [['name'],['brand'],['project','city','strength'],['audience','growth']];
+const fieldNames = {
+    name:['姓名','Name'], brand:['品牌','Brand'], project:['项目名称','Project name'], city:['所在城市','City'],
+    strength:['项目特点与优势','Project strengths'], audience:['核心客群','Target guests'], growth:['增长方向','Growth direction']
+};
+const invalidFields = new Set();
+let resultView='reveal', revealPending=false;
+function hasValue(value) { return typeof value==='string' && !!value.trim(); }
+function fieldValue(k) { return k==='name' && (mode==='profile'||(mode==='flow'&&step===0)) ? profile.name : s[k]; }
+function missingFields(keys) { return keys.filter(k=>!hasValue(fieldValue(k))); }
+function validationTarget(k) { return k==='brand'?document.querySelector('.brandgrid'):$(k); }
+function validationMessage(k) { return k==='brand'?T('请选择品牌或智能推荐。','Choose a brand or select Recommend a brand.'):k==='city'?T('请选择所在城市。','Select a city.'):T('请填写'+fieldNames[k][0]+'。',fieldNames[k][1]+' is required.'); }
+function clearFieldError(k) {
+    invalidFields.delete(k);
+    const el=validationTarget(k); if(el){el.classList.remove('field-invalid');el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');}
+    $('field-error-'+k)?.remove();
+    if(k==='name'&&$('err'))$('err').textContent='';
+}
+function paintValidation() {
+    for(const k of invalidFields){
+        const el=validationTarget(k); if(!el)continue;
+        el.classList.add('field-invalid');el.setAttribute('aria-invalid','true');
+        if(k==='name'&&$('err')){ $('err').textContent=validationMessage(k);el.setAttribute('aria-describedby','err');continue; }
+        if(!$('field-error-'+k)){
+            const msg=document.createElement('p');msg.id='field-error-'+k;msg.className='field-error';msg.textContent=validationMessage(k);
+            if(k==='brand')el.appendChild(msg);else el.insertAdjacentElement('afterend',msg);
+        }
+        el.setAttribute('aria-describedby','field-error-'+k);
+    }
+}
+function focusMissing(k) {
+    const el=validationTarget(k);if(!el)return;
+    const focus=k==='brand'?el.querySelector('button'):el;
+    focus?.focus({preventScroll:true});
+    const header=document.querySelector('header'), aside=document.querySelector('.shell > aside');
+    const offset=(header?.getBoundingClientRect().height||0)+(innerWidth<=760?(aside?.getBoundingClientRect().height||0):0)+20;
+    const target=k==='brand'?el:(el.closest('.profile-section')||el.parentElement||el);
+    window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:'instant'});
+}
+function flagMissing(keys, jump=false) {
+    keys.forEach(k=>invalidFields.add(k));
+    if(jump){const destination=requiredByStep.findIndex(group=>group.includes(keys[0]));if(destination!==step)go(destination);}
+    paintValidation();focusMissing(keys[0]);
+}
+function validateAll() {
+    save(); const missing=missingFields(requiredByStep.flat());
+    if(!missing.length)return true;
+    flagMissing(missing,true);return false;
+}
+function briefData(){
+    if(mode==='sample')return sampleData();
+    if(mode==='saved')return cards.find(c=>c.id===activeId)?.data||s;
+    return {...s,name:fieldValue('name')};
+}
+function updateBrief(){
+    const box=$('liveBrief');if(!box)return;
+    const d=briefData(), keys=requiredByStep.flat();
+    const count=keys.filter(k=>hasValue(d[k])).length, percent=Math.round(count/keys.length*100);
+    const b=brands.find(x=>x[0]===d.brand);
+    const brand=d.brand==='auto'?T('智能推荐品牌','Brand recommendation'):(b?T(b[1],b[0]):T('尚未选择品牌','No brand selected'));
+    const summary=box.querySelector('summary');
+    summary.innerHTML=`<span class="brief-summary-text">${T('项目实时简报','Live project brief')}</span><span class="brief-percent">${percent}%</span>`;
+    const rows=[['strength','项目优势','Strengths'],['audience','核心客群','Target guests'],['growth','增长方向','Growth direction']];
+    $('briefBody').innerHTML=`<div class="brief-meter" role="progressbar" aria-label="${T('必填资料完成度','Required fields completed')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div><p class="brief-project" title="${esc(d.project||'')}">${esc(d.project||T('待命名项目','Untitled project'))}</p><p class="brief-city" title="${esc(d.city||'')}">${esc(d.city||T('尚未选择城市','No city selected'))}</p><div class="brief-brand">${esc(brand)}</div><dl class="brief-fields">${rows.map(([k,z,e])=>`<div><dt>${T(z,e)}</dt><dd title="${esc(d[k]||'')}">${esc(d[k]||T('待填写','Not entered'))}</dd></div>`).join('')}</dl><p class="brief-count">${T(`必填资料 ${count}/${keys.length} 项已填写`,`${count}/${keys.length} required fields filled`)}</p>`;
+}
+function alignCurrentStep(){
+    const nav=$('steps'), active=nav?.querySelector('.step.active');
+    if(innerWidth>760||!active)return;
+    const a=active.getBoundingClientRect(), n=nav.getBoundingClientRect();
+    if(a.left<n.left)nav.scrollLeft-=n.left-a.left;
+    else if(a.right>n.right)nav.scrollLeft+=a.right-n.right;
+}
+function compactBrief(){return innerWidth<=760||innerHeight<=680;}
+function setBriefLayout(){ $('liveBrief').open=innerWidth>760; alignCurrentStep(); }
+function showBriefDialog(){
+    let dialog=$('briefDialog');
+    if(!dialog){dialog=document.createElement('dialog');dialog.id='briefDialog';dialog.className='brief-dialog';dialog.setAttribute('aria-labelledby','briefDialogTitle');document.body.appendChild(dialog);}
+    dialog.innerHTML=`<div class="brief-dialog-head"><h2 id="briefDialogTitle">${T('项目实时简报','Live project brief')}</h2><button class="secondary" type="button" onclick="$('briefDialog').close()" aria-label="${T('关闭','Close')}">×</button></div>${$('briefBody').innerHTML}`;
+    if(!dialog.open)dialog.showModal();
+}
+
+
 
 const cityGroups = [
     [["直辖市", "Municipalities"], [["北京", "Beijing"], ["上海", "Shanghai"], ["天津", "Tianjin"], ["重庆", "Chongqing"]]],
@@ -1257,18 +1523,21 @@ function intro(z, e, dz, de) { return `<div class="eyebrow">${T('增长助手', 
 
 function actions(z = '继续', e = 'Continue') { return `<div class="actions">${step ? `<button class="secondary" onclick="save();go(step-1)">${T('返回', 'Back')}</button>` : ''}<button class="primary" onclick="next()">${T(z, e)} →</button>${step === 0 ? `<button class="secondary" onclick="demo()">${T('查看示例匹配卡', 'View sample Match Card')}</button>` : ''}</div><div class="error" id="err" role="alert"></div>`; }
 
-function next() { save(); if (step === 0) { finishProfile(); return; } if (step === 1 && !s.brand)
-    return $('err').textContent = T('请选择品牌或智能推荐。', 'Choose a brand or select Recommend a brand.'); if (step === 2 && (!s.project.trim() || !s.city.trim() || !s.strength.trim()))
-    return $('err').textContent = T('请填写所有必填项目资料。', 'Complete all required project fields.'); if (step === 3 && (!s.audience.trim() || !s.growth.trim()))
-    return $('err').textContent = T('请填写核心客群及增长方向。', 'Enter target guests and growth direction.'); go(step + 1); }
+function next() {
+    save();
+    if(step===0){finishProfile();return;}
+    const missing=missingFields(requiredByStep[step]||[]);
+    if(missing.length){flagMissing(missing);return;}
+    go(step+1);
+}
 
-function selectBrand(v) { s.brand = v; render(); }
+function selectBrand(v) { s.brand = v; clearFieldError("brand"); render(); }
 
 function resetSession() { if (mode === 'flow' && step !== 0 && !confirm(T('开始新分析？当前未保存的输入将被清除。', 'Start a new analysis? Unsaved inputs will be cleared.')))
-    return; s = blank(); sample = false; activeId = null; maxStep = 0; profileResume = null; if (profile.name.trim() && profileSaved) { applyProfile(); go(1); } else go(0); }
+    return; s = blank(); sample = false; activeId = null; maxStep = 0; profileResume = null; invalidFields.clear(); resultView='reveal'; revealPending=false; if (profile.name.trim() && profileSaved) { applyProfile(); go(1); } else go(0); }
 
-function render() { for (let [id, z, e] of [['teamlabel', '大中华区 · 发展团队', 'Greater China · Growth Team'], ['worklabel', 'AI 技能工作台', 'AI Skill Workspace'], ['sessionlabel', '当前分析', 'Current analysis'], ['librarybtn', '我的匹配卡', 'My Match Cards'], ['tagline', '从品牌价值出发，发现项目增长可能。', 'From Brand Identity to Destination Opportunity.'], ['newlabel', '新建分析', 'New analysis'], ['skilllabel', '增长洞察 | AI 技能', 'Growth Intelligence | AI Skill'], ['statuslabel', '本地演示', 'Local demo']])
-    $(id).textContent = T(z, e); $('zh').classList.toggle('active', lang === 'zh'); $('en').classList.toggle('active', lang === 'en'); $('steps').innerHTML = names().map((n, i) => `<button class="step ${mode === 'flow' && i === step ? 'active' : ''}" ${mode !== 'flow' || i > step ? 'disabled' : ''} onclick="save();go(${i})"><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="steptext">${n}</span></button>`).join(''); renderProfileSidebar(); let h = ''; if (mode === 'profile') { h = profileMarkup(true); } else if (mode === 'analyzing') { h = analysisMarkup(); } else if (mode === 'library') {
+function render() { finishReveal(); for (let [id, z, e] of [['teamlabel', '大中华区 · 发展团队', 'Greater China · Growth Team'], ['worklabel', 'AI 技能工作台', 'AI Skill Workspace'], ['sessionlabel', '当前分析', 'Current analysis'], ['librarybtn', '我的匹配卡', 'My Match Cards'], ['tagline', '从品牌价值出发，发现项目增长可能。', 'From Brand Identity to Destination Opportunity.'], ['newlabel', '新建分析', 'New analysis'], ['skilllabel', '增长洞察 | AI 技能', 'Growth Intelligence | AI Skill'], ['statuslabel', '本地演示', 'Local demo']])
+    $(id).textContent = T(z, e); $('zh').classList.toggle('active', lang === 'zh'); $('en').classList.toggle('active', lang === 'en'); $('steps').innerHTML = names().map((n, i) => `<button class="step ${mode === 'flow' && i === step ? 'active' : (i<step && (i<4 ? !missingFields(requiredByStep[i]).length : i===4) ? 'done' : '')}" ${mode !== 'flow' || i > step ? 'disabled' : ''} onclick="save();go(${i})"><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="steptext">${n}</span></button>`).join(''); renderProfileSidebar(); let h = ''; if (mode === 'profile') { h = profileMarkup(true); } else if (mode === 'analyzing') { h = analysisMarkup(); } else if (mode === 'library') {
     h = intro('我的匹配卡', 'My Match Cards', '查看保存在当前浏览器中的分析成果。', 'Review analyses saved in this browser.') + cards.map(c => `<button class="librarycard" onclick="openCard('${c.id}')"><strong>${esc(c.data.project)}</strong><p class="sub">${esc(c.data.city)} · ${esc(c.data.name)} · ${esc(c.date)}</p></button>`).join('') + (!cards.length ? `<p class="notice">${T('暂无已保存的匹配卡。', 'No saved Match Cards yet.')}</p>` : '') + `<button class="primary" onclick="resetSession()">${T('新建分析', 'New analysis')}</button> <button class="secondary" onclick="go(step)">${T('返回当前分析', 'Return to analysis')}</button>`;
 }
 else if (mode === 'sample' || mode === 'saved') {
@@ -1290,7 +1559,7 @@ else if (step === 4) {
     h = intro('确认分析方向', 'Review and Analyze', '请检查项目简报，再生成匹配卡。', 'Review your brief before generating the Match Card.') + `<div class="review">${[['开发者', 'Participant', s.name], ['品牌', 'Brand', s.brand === 'auto' ? T('智能推荐', 'Recommend a brand') : s.brand], ['项目', 'Project', s.project], ['城市', 'City', s.city], ['所在地', 'Location', s.location], ['周边', 'Surroundings', s.surround], ['优势', 'Strengths', s.strength], ['竞争', 'Competition', s.competition], ['客群', 'Guests', s.audience], ['定位', 'Positioning', s.position], ['挑战', 'Challenges', s.challenge], ['增长', 'Growth', s.growth]].map(([z, e, v]) => `<div><b>${T(z, e)}</b><span>${esc(v || T('未填写', 'Not provided'))}</span></div>`).join('')}</div><p class="notice">${T('基于品牌与项目特征的本地规则生成机会假设，非实时 AI 或已验证市场研究。', 'Opportunity hypotheses generated from local brand and project rules, not live AI or verified market research.')}</p><div class="actions"><button class="secondary" onclick="go(3)">${T('返回', 'Back')}</button><button class="primary" onclick="analyze()">${T('生成匹配卡', 'Generate Match Card')}</button></div>`;
 }
 else
-    h = poster(s, false); $('screen').innerHTML = h; }
+    h = resultView==='reveal'?revealMarkup(s):poster(s, false); $('screen').innerHTML = h; updateBrief(); paintValidation(); alignCurrentStep(); if(revealPending&&$('revealCard')){revealPending=false;replayReveal();} }
 
 async function upload(files) { save(); s.photos = []; for (let f of Array.from(files).slice(0, 3)) {
     if (!f.type.startsWith('image/'))
@@ -1314,8 +1583,10 @@ function analysisMarkup() {
     return intro('正在生成项目增长洞察','Generating project growth insights','本地规则分析演示 · 非实时 AI 或市场研究','Local rule-based analysis demo · not live AI or market research')+`<div class="progresspanel"><div class="progressmeta"><span>${T('分析进度','Analysis progress')}</span><span id="progressnum">${analysisPercent}%</span></div><div class="progresstrack" role="progressbar" aria-label="${T('分析进度','Analysis progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${analysisPercent}"><div class="progressfill" style="width:${analysisPercent}%"></div></div><div id="progressstages" aria-live="polite">${analysisStages.map(([z,e,dz,de],i)=>`<div class="progressstage ${i<analysisStage?'finished':i===analysisStage?'current':''}"><span class="stageicon">${i<analysisStage?'✓':i===analysisStage?'':i+1}</span><div><strong>${T(z,e)}</strong><div class="sub">${T(dz,de)}</div></div></div>`).join('')}</div></div>`;
 }
 function analyze() {
+    if(!validateAll())return;
+    const hero=brandHeroImages[brands[recommend(s)]?.[0]]||s.photos[0]; if(hero){const preload=new Image();preload.src=hero;}
     mode='analyzing'; const token=++analysisToken; analysisStage=0; analysisPercent=0; render(); window.scrollTo(0,0);
-    const began=Date.now(), duration=6500;
+    const began=Date.now(), duration=3000;
     const tick=setInterval(()=>{
         if(mode!=='analyzing'||token!==analysisToken){clearInterval(tick);return;}
         const p=Math.min(100,Math.floor((Date.now()-began)/duration*100));
@@ -1324,7 +1595,7 @@ function analyze() {
         analysisPercent=p; const track=document.querySelector('.progresstrack'); if(track){track.setAttribute('aria-valuenow',p); track.firstElementChild.style.width=p+'%';} if($('progressnum'))$('progressnum').textContent=p+'%';
         if(p===100){clearInterval(tick);setTimeout(()=>{
             if(mode!=='analyzing'||token!==analysisToken)return;
-            try { go(5); store(); }
+            try { resultView='reveal';revealPending=true;go(5); store(); }
             catch(error) {
                 console.error('Match Card rendering failed:',error);
                 mode='flow'; step=4; render();
@@ -2629,6 +2900,32 @@ function brandLogoBarHtml() {
     return `<div class="gc-brandbar"><img src="${portfolioBarAsset}" alt="${T('IHG 洲际酒店集团品牌组合','IHG Hotels & Resorts brand portfolio')}"></div>`;
 }
 
+function revealMarkup(d) {
+    const i=recommend(d), b=brands[i], {idea}=projectInsights(d,i);
+    const palette=cardPalettes[b?.[0]]||{bg:'#183957',accent:'#c4dcf5'};
+    const rgb=[1,3,5].map(k=>parseInt(palette.bg.slice(k,k+2),16)).join(',');
+    const photo=brandHeroImages[b?.[0]]||d.photos[0]||'';
+    return `<div class="reveal-intro"><div class="eyebrow">${T('你的增长之旅','YOUR GROWTH JOURNEY')}</div><h1>${T('今天，解锁你的首席增长官新身份！','Level up as a Chief Growth Officer today!')}</h1><p class="sub">${T('你的项目增长灵感已汇聚成卡片。看看你为这个项目创造了怎样的新可能！','Your growth insights have come together. Discover the new possibilities you’ve created for this project!')}</p></div>
+    <article class="reveal-card" id="revealCard" style="--card-bg:${palette.bg};--card-rgb:${rgb};--card-accent:${palette.accent}">
+      ${photo?`<img class="reveal-visual" src="${esc(photo)}" alt="${esc(b?T(b[1],b[0]):T('项目参考图片','Project reference image'))}">`:''}<div class="reveal-shade" aria-hidden="true"></div>
+      <div class="reveal-opening" aria-hidden="true"><div class="reveal-kicker">${T('你的首席增长官','MEET YOUR CHIEF GROWTH OFFICER')}</div>${avatarMarkup(d.profile)}<div class="reveal-opening-name">${esc(d.name)}</div><div class="reveal-opening-role">${T('首席增长官','Chief Growth Officer')}</div></div>
+      <div class="reveal-inner"><div class="reveal-top"><span class="reveal-kicker">${T('IHG · 专属增长灵感','IHG · YOUR GROWTH CARD')}</span><div class="reveal-tools"><button type="button" class="reveal-skip" onclick="finishReveal()">${T('跳过','Skip')}</button><button type="button" class="reveal-replay" onclick="replayReveal()" aria-label="${T('重播卡片动画','Replay card reveal')}" title="${T('重播动画','Replay animation')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button></div></div>
+      <div class="reveal-next"><span class="next-label">${T('下一步 · 探索完整增长洞察','NEXT STEP · EXPLORE YOUR INSIGHTS')}</span><button type="button" class="primary" onclick="showResult('poster')">${T('查看我的完整匹配卡','View my full Match Card')} <span aria-hidden="true">→</span></button></div>
+      <h2 class="reveal-title"><span class="reveal-brand">${esc(b?T(b[1],b[0]):T('品牌待确认','Brand to be confirmed'))}</span> <span class="reveal-cross">×</span> <span class="reveal-project">${esc(d.project)}</span></h2>
+      <div class="reveal-idea"><div class="reveal-kicker">${T('BIG IDEA · 核心判断','BIG IDEA')}</div><p>${esc(idea)}</p></div>
+      <div class="reveal-person">${avatarMarkup(d.profile)}<div><strong>${esc(d.name)}</strong><span class="gc-role">${T('首席增长官','Chief Growth Officer')}</span></div></div></div>
+    <div class="reveal-progress" aria-hidden="true"><span></span></div></article><div class="actions"><button type="button" class="secondary" onclick="savePNG(this)">${T('保存为 PNG','Download as PNG')}</button><button type="button" class="secondary" onclick="store(true)">${T('保存匹配卡','Save Match Card')}</button><button type="button" class="secondary" onclick="go(4)">${T('编辑输入','Edit inputs')}</button><span id="savedmsg" class="sub"></span></div>`;
+}
+function showResult(view){resultView=view;render();window.scrollTo(0,0);}
+let revealTimer=0;
+function finishReveal(){clearTimeout(revealTimer);revealTimer=0;$('revealCard')?.classList.remove('revealing');}
+function replayReveal(){
+    finishReveal(); const card=$('revealCard');if(!card||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    void card.offsetWidth;card.classList.add('revealing');
+    // Timeout is a fallback; checking the node avoids affecting a newly rendered card.
+    revealTimer=setTimeout(()=>{if($('revealCard')===card)finishReveal();},5600);
+}
+
 function poster(d, readonly) {
     let i = recommend(d), b = brands[i];
     const {blocks, idea} = projectInsights(d, i);
@@ -2652,22 +2949,30 @@ function poster(d, readonly) {
         <section class="gc-difference"><span class="gc-label">${T('差异化价值', 'Differentiation')}</span><h3>${T(blocks[3][0], blocks[3][1])}</h3><p class="gc-copy">${esc(blocks[3][2])}</p></section>
         <section class="gc-growth"><span class="gc-label">${T('增长机会', 'Growth Opportunities')}</span><h3>${T(blocks[4][0], blocks[4][1])}</h3><div class="gc-copy">${blocks[4][2].split('\n\n').map(v => `<div class="gc-action">${esc(v)}</div>`).join('')}</div></section>
       </div>
-      <div class="gc-bottom"><div class="gc-person">${avatarMarkup(d.profile)}<div><strong>${esc(d.name)}</strong><span class="gc-role">${T('首席增长官', 'Chief Growth Officer')}</span></div></div><div class="gc-disclaimer">${T('IHG 发展团队 · 概念原型', 'IHG Growth Team · Prototype')}<br>${T('待验证的机会假设', 'Unverified opportunity hypotheses')}</div></div>
+      <div class="gc-bottom"><div class="gc-person">${avatarMarkup(d.profile)}<div><strong>${esc(d.name)}</strong><span class="gc-role">${T('首席增长官', 'Chief Growth Officer')}</span></div></div><div class="gc-disclaimer">${T('IHG 发展团队', 'IHG Growth Team')}<br>${T('2027', '2027')}</div></div>
       ${brandLogoBarHtml()}
-    </article><div class="actions"><button class="primary" onclick="savePNG(this)">${T('保存为 PNG', 'Save as PNG')}</button>${readonly ? `<button class="secondary" onclick="${mode === 'sample' ? 'go(step)' : 'library()'}">${T('返回', 'Back')}</button>` : `<button class="secondary" onclick="store(true)">${T('保存匹配卡', 'Save Match Card')}</button><button class="secondary" onclick="go(4)">${T('编辑输入', 'Edit inputs')}</button>`}<span id="savedmsg" class="sub"></span></div>`;
+    </article><div class="actions"><button class="primary" onclick="savePNG(this)">${T('保存为 PNG', 'Save as PNG')}</button>${readonly ? `<button class="secondary" onclick="${mode === 'sample' ? 'go(step)' : 'library()'}">${T('返回', 'Back')}</button>` : `<button class="secondary" onclick="store(true)">${T('保存匹配卡', 'Save Match Card')}</button><button class="secondary" onclick="go(4)">${T('编辑输入', 'Edit inputs')}</button><button class="secondary" onclick="showResult('reveal')">${T('返回卡片展示', 'Back to card reveal')}</button>`}<span id="savedmsg" class="sub"></span></div>`;
 }
 
 async function savePNG(btn) {
     const old=btn.textContent; btn.disabled=true; btn.textContent=T('正在导出…','Exporting…');
+    let stage=null;
     try {
+        let target=$('poster');
+        if(!target){
+            const width=$('revealCard')?.getBoundingClientRect().width||$('screen').getBoundingClientRect().width;
+            stage=document.createElement('div');stage.className='export-stage';stage.setAttribute('aria-hidden','true');stage.inert=true;stage.style.width=width+'px';
+            stage.innerHTML=poster(s,false);target=stage.querySelector('#poster');stage.replaceChildren(target);document.body.appendChild(stage);
+        }
         await document.fonts.ready;
-        const canvas=await html2canvas($('poster'),{scale:2,useCORS:true,backgroundColor:'#ffffff'});
+        await Promise.all(Array.from(target.querySelectorAll('img')).filter(img=>img.getClientRects().length).map(img=>img.decode().catch(()=>{})));
+        const canvas=await html2canvas(target,{scale:2,useCORS:true,backgroundColor:'#ffffff'});
         const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
         if(!blob)throw new Error('PNG encoding failed');
         const url=URL.createObjectURL(blob), a=document.createElement('a');
         a.href=url; a.download='IHG-Match-Card.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),30000);
     } catch(e) { alert(T('PNG 导出失败，请检查网络连接后重试。','PNG export failed. Check your internet connection and try again.')); }
-    finally { btn.disabled=false; btn.textContent=old; }
+    finally { stage?.remove(); btn.disabled=false; btn.textContent=old; }
 }
 
 function store(show = false) { let id = activeId || String(Date.now()); activeId = id; let c = { id, data: JSON.parse(JSON.stringify(s)), date: new Date().toLocaleDateString('zh-CN') }; cards = [c, ...cards.filter(x => x.id !== id)]; let msg = T('已保存', 'Saved'); try {
@@ -2687,6 +2992,20 @@ function sampleData() { return { ...blank(), name: T('示例', 'Demo'), brand: '
 function demo() { save(); mode = 'sample'; render(); }
 
 if (profileSaved) applyProfile();
+setBriefLayout();
+const briefMedia=window.matchMedia('(max-width:760px)');
+briefMedia.addEventListener('change',setBriefLayout);
+$('liveBrief').querySelector('summary').addEventListener('click',e=>{if(compactBrief()){e.preventDefault();showBriefDialog();}});
+function updateFromInput(event){
+    const el=event.target,k=el.id;
+    if(k==='name'){if(hasValue(profile.name))clearFieldError('name');}
+    else if(mode==='flow'&&Object.prototype.hasOwnProperty.call(s,k)&&k!=='photos'&&k!=='profile'){
+        s[k]=el.value;if(hasValue(el.value))clearFieldError(k);
+    }
+    updateBrief();
+}
+$('screen').addEventListener('input',updateFromInput);
+$('screen').addEventListener('change',updateFromInput);
 render();
 
 setTimeout(() => $('loader').classList.add('hide'), 1000);
