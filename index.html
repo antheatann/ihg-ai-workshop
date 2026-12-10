@@ -817,11 +817,23 @@ h1,h2,h3 {
     flex: none;
   }
 }
+
+.block p { white-space: pre-line; }
+.progresspanel { margin-top:30px; max-width:720px; }
+.progressmeta { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; }
+.progresstrack { height:6px; background:#dce3e7; overflow:hidden; }
+.progressfill { height:100%; background:var(--navy); transition:width .45s ease; }
+.progressstage { display:flex; align-items:center; gap:14px; padding:17px 0; border-bottom:1px solid var(--line); color:var(--muted); font-size:13px; }
+.progressstage.current { color:var(--navy); font-weight:500; }
+.progressstage.finished { color:var(--ink); }
+.stageicon { width:22px; height:22px; border:1px solid #b8c5cc; border-radius:50%; display:grid; place-items:center; flex:none; font-size:12px; }
+.current .stageicon { border:2px solid #c8d2d9; border-top-color:var(--navy); animation:progressspin .8s linear infinite; }
+.finished .stageicon { background:var(--navy); color:white; border-color:var(--navy); }
+@keyframes progressspin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { .progressfill { transition:none; } .current .stageicon { animation:none; } }
 </style>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js">
-</script>
 </head>
 <body>
   <div class="loader" id="loader">
@@ -931,9 +943,9 @@ const brands = [
     ['voco', 'voco 酒店', '个性化、高端转换', '改造|转换|存量|conversion|renovation', '强调个性化体验及灵活的酒店转换潜力'],
     ['EVEN Hotels', '逸衡酒店', '健康、活力生活方式', '健康|运动|健身|wellness|fitness', '以健康、活力及平衡生活方式为特色'],
     ['Kimpton', '金普顿酒店', '设计、餐饮与社交', '设计|餐饮|社交|design|dining', '强调个性设计、餐饮与社交体验'],
-    ['Atwell Suites', 'Atwell Suites', '长住、灵活空间', '长住|公寓|extended stay|long stay', '探索灵活住宿及长住需求'],
+    ['Atwell Suites', '筑格', '长住、灵活空间', '长住|公寓|extended stay|long stay', '探索灵活住宿及长住需求'],
     ['Garner', '佳阁酒店', '中端、舒适住宿与灵活转换', '中端|性价比|舒适住宿|存量改造|midscale|value for money|affordable|hotel conversion', '以舒适可靠的住宿、亲切服务及灵活转换为核心'],
-    ['Noted Collection', 'Noted Collection', '高端独立酒店、个性化体验', '独立酒店|独特个性|高端精选|保留特色|independent hotel|premium collection|individuality|distinctive hotels', '保留独立酒店的独特身份与个性，提供高品质及富有探索感的住宿体验']
+    ['Noted Collection', '洲至铭选', '高端独立酒店、个性化体验', '独立酒店|独特个性|高端精选|保留特色|independent hotel|premium collection|individuality|distinctive hotels', '保留独立酒店的独特身份与个性，提供高品质及富有探索感的住宿体验']
 ];
 
 let lang = 'zh', step = 0, maxStep = 0, mode = 'flow', sample = false, activeId = null;
@@ -1033,7 +1045,7 @@ function resetSession() { if (mode === 'flow' && step !== 0 && !confirm(T('开�
     return; s = blank(); sample = false; activeId = null; maxStep = 0; go(0); }
 
 function render() { for (let [id, z, e] of [['teamlabel', '大中华区 · 发展团队', 'Greater China · Growth Team'], ['worklabel', 'AI 技能工作台', 'AI Skill Workspace'], ['sessionlabel', '当前分析', 'Current analysis'], ['librarybtn', '我的匹配卡', 'My Match Cards'], ['tagline', '从品牌价值出发，发现项目增长可能。', 'From Brand Identity to Destination Opportunity.'], ['newlabel', '新建分析', 'New analysis'], ['skilllabel', '增长洞察 | AI 技能', 'Growth Intelligence | AI Skill'], ['statuslabel', '本地演示', 'Local demo']])
-    $(id).textContent = T(z, e); $('zh').classList.toggle('active', lang === 'zh'); $('en').classList.toggle('active', lang === 'en'); $('steps').innerHTML = names().map((n, i) => `<button class="step ${mode === 'flow' && i === step ? 'active' : ''}" ${mode !== 'flow' || i > step ? 'disabled' : ''} onclick="save();go(${i})"><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="steptext">${n}</span></button>`).join(''); let h = ''; if (mode === 'library') {
+    $(id).textContent = T(z, e); $('zh').classList.toggle('active', lang === 'zh'); $('en').classList.toggle('active', lang === 'en'); $('steps').innerHTML = names().map((n, i) => `<button class="step ${mode === 'flow' && i === step ? 'active' : ''}" ${mode !== 'flow' || i > step ? 'disabled' : ''} onclick="save();go(${i})"><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="steptext">${n}</span></button>`).join(''); let h = ''; if (mode === 'analyzing') { h = analysisMarkup(); } else if (mode === 'library') {
     h = intro('我的匹配卡', 'My Match Cards', '查看保存在当前浏览器中的分析成果。', 'Review analyses saved in this browser.') + cards.map(c => `<button class="librarycard" onclick="openCard('${c.id}')"><strong>${esc(c.data.project)}</strong><p class="sub">${esc(c.data.city)} · ${esc(c.data.name)} · ${esc(c.date)}</p></button>`).join('') + (!cards.length ? `<p class="notice">${T('暂无已保存的匹配卡。', 'No saved Match Cards yet.')}</p>` : '') + `<button class="primary" onclick="resetSession()">${T('新建分析', 'New analysis')}</button> <button class="secondary" onclick="go(step)">${T('返回当前分析', 'Return to analysis')}</button>`;
 }
 else if (mode === 'sample' || mode === 'saved') {
@@ -1052,7 +1064,7 @@ else if (step === 3) {
     h = intro('增长目标', 'Growth Objectives', '明确项目希望实现的商业目标。', 'Define the commercial outcomes for your project.') + `<div class="fields">${field('audience', '核心客群', 'Target guests', '例如：文化探索者、商务客群', 'e.g. cultural explorers, business travelers', true)}${field('position', '市场定位', 'Market positioning', '例如：城市精品生活方式酒店', 'e.g. urban lifestyle boutique hotel', true)}${field('challenge', '挑战或机会', 'Challenges or opportunities', '例如：周边同质化竞争', 'e.g. undifferentiated local competition', true)}${field('growth', '增长方向', 'Growth direction', '例如：休闲、商务、长住、餐饮、会议', 'e.g. leisure, business, extended stay, dining, meetings', true)}</div>` + actions('确认项目简报', 'Review project brief');
 }
 else if (step === 4) {
-    h = intro('确认分析方向', 'Review & Analyze', '请检查项目简报，再生成匹配卡。', 'Review your brief before generating the Match Card.') + `<div class="review">${[['参与者', 'Participant', s.name], ['品牌', 'Brand', s.brand === 'auto' ? T('智能推荐', 'Recommend a brand') : s.brand], ['项目', 'Project', s.project], ['城市', 'City', s.city], ['所在地', 'Location', s.location], ['周边', 'Surroundings', s.surround], ['优势', 'Strengths', s.strength], ['竞争', 'Competition', s.competition], ['客群', 'Guests', s.audience], ['定位', 'Positioning', s.position], ['挑战', 'Challenges', s.challenge], ['增长', 'Growth', s.growth]].map(([z, e, v]) => `<div><b>${T(z, e)}</b><span>${esc(v || T('未填写', 'Not provided'))}</span></div>`).join('')}</div><p class="notice">${T('本地规则生成的分析草稿，非实时 AI 或市场研究。', 'Local rule-based draft, not live AI or verified market research.')}</p><div class="actions"><button class="secondary" onclick="go(3)">${T('返回', 'Back')}</button><button class="primary" onclick="analyze()">${T('生成匹配卡', 'Generate Match Card')}</button></div>`;
+    h = intro('确认分析方向', 'Review & Analyze', '请检查项目简报，再生成匹配卡。', 'Review your brief before generating the Match Card.') + `<div class="review">${[['开发者', 'Participant', s.name], ['品牌', 'Brand', s.brand === 'auto' ? T('智能推荐', 'Recommend a brand') : s.brand], ['项目', 'Project', s.project], ['城市', 'City', s.city], ['所在地', 'Location', s.location], ['周边', 'Surroundings', s.surround], ['优势', 'Strengths', s.strength], ['竞争', 'Competition', s.competition], ['客群', 'Guests', s.audience], ['定位', 'Positioning', s.position], ['挑战', 'Challenges', s.challenge], ['增长', 'Growth', s.growth]].map(([z, e, v]) => `<div><b>${T(z, e)}</b><span>${esc(v || T('未填写', 'Not provided'))}</span></div>`).join('')}</div><p class="notice">${T('基于品牌与项目特征的本地规则生成机会假设，非实时 AI 或已验证市场研究。', 'Opportunity hypotheses generated from local brand and project rules, not live AI or verified market research.')}</p><div class="actions"><button class="secondary" onclick="go(3)">${T('返回', 'Back')}</button><button class="primary" onclick="analyze()">${T('生成匹配卡', 'Generate Match Card')}</button></div>`;
 }
 else
     h = poster(s, false); $('screen').innerHTML = h; }
@@ -1067,28 +1079,1297 @@ async function upload(files) { save(); s.photos = []; for (let f of Array.from(f
 function recommend(d) { if (d.brand !== 'auto')
     return brands.findIndex(b => b[0] === d.brand); let txt = Object.values(d).filter(x => typeof x === 'string').join(' ').toLowerCase(), scores = brands.map(b => b[3].split('|').filter(k => txt.includes(k.toLowerCase())).length); return Math.max(...scores) > 0 ? scores.indexOf(Math.max(...scores)) : -1; }
 
-function analyze() { mode = 'analyzing'; $('screen').innerHTML = intro('正在整理项目洞察', 'Synthesizing project insights', '正在匹配品牌特征与项目需求。', 'Connecting brand characteristics and project needs.') + `<div class="loadline" style="background:#cad4da;margin-left:0"></div>`; setTimeout(() => { if (mode !== 'analyzing')
-    return; go(5); store(); }, 1100); }
-
-function poster(d, readonly) { let i = recommend(d), b = brands[i], a = d.audience || T('待验证客群', 'Potential guests'), st = d.strength || T('待补充的项目优势', 'Project strengths to be confirmed'), g = d.growth || T('产品及合作机会', 'Product and partnership opportunities'), loc = d.location || d.city; let blocks = [['品牌基因', 'The Brand DNA', b ? T(b[4], englishDNA[i]) : T('资料不足，需进一步确认品牌。', 'More context is needed to recommend a brand.')], ['目的地机会', 'The Destination Opportunity', T(`结合${loc}与${d.surround || '周边环境'}，探索${a}需求。`, `Explore demand from ${a} in ${loc}, considering ${d.surround || 'local surroundings'}.`)], ['品牌与目的地契合', 'The Brand × Destination Match', T(`结合${st}，验证品牌体验与目标客群的契合度。`, `Test how the brand experience aligns with ${st} and target guests.`)], ['差异化价值', 'The Differentiation', T(`围绕${d.position || '市场定位'}，将${st}转化为宾客体验，并验证竞争优势。`, `Translate ${st} into guest experiences aligned with ${d.position || 'market positioning'}, and validate competitive advantage.`)], ['增长机会', 'The Growth Opportunity', T(`1. 围绕${a}设计体验。 2. 测试${g}的商业场景。 3. 探索本地合作与营销。`, `1. Design experiences for ${a}. 2. Test commercial opportunities in ${g}. 3. Explore local partnerships and marketing.`)]]; return `<div class="resultintro">${intro(mode === 'sample' ? '示例匹配卡' : '品牌 × 目的地匹配卡', mode === 'sample' ? 'Sample Match Card' : 'Brand × Destination Match Card', '分析草稿 · 供团队讨论及验证。', 'Draft analysis for team discussion and validation.')}</div><article class="poster" id="poster"><div class="posterhead"><div class="eyebrow">${T('IHG · 品牌 × 目的地匹配卡', 'IHG · Brand × Destination Match Card')}</div><h2>${esc(b ? T(b[1], b[0]) : T('品牌待确认', 'Brand to be confirmed'))} × ${esc(d.project)}</h2><div>${esc(d.city)} · ${esc(d.name)}</div></div><div class="posterphoto" ${d.photos.length ? `style="background-image:url('${d.photos[0]}')"` : ''}>${d.photos.length ? T('项目图片', 'Project image') : T('参考图片 · 上海外滩英迪格酒店', 'Reference · Hotel Indigo Shanghai On The Bund')}</div><div class="posterbody">${blocks.map(([z, e, v], j) => `<section class="block ${j === 4 ? 'wide' : ''}"><div class="eyebrow">0${j + 1}</div><h3>${T(z, e)}</h3><p>${esc(v)}</p></section>`).join('')}<section class="bigidea"><div class="eyebrow">${T('一句话项目定位', 'BIG IDEA')}</div><p>${esc(T(`${d.city} · 以项目特色连接${a}，创造差异化体验。`, `${d.city}: Connecting project strengths with ${a} through distinctive experiences.`))}</p></section></div><div class="foot">${T('IHG 发展团队 · 概念原型', 'IHG Growth Team · Prototype')}<span>${T('待验证的机会假设', 'Unverified opportunity hypotheses')}</span></div></article><div class="actions"><button class="primary" onclick="savePDF(this)">${T('保存为 PDF', 'Save as PDF')}</button>${readonly ? `<button class="secondary" onclick="${mode === 'sample' ? 'go(step)' : 'library()'}">${T('返回', 'Back')}</button>` : `<button class="secondary" onclick="store(true)">${T('保存匹配卡', 'Save Match Card')}</button><button class="secondary" onclick="go(4)">${T('编辑输入', 'Edit inputs')}</button>`}<span id="savedmsg" class="sub"></span></div>`; }
-
-async function savePDF(btn) { const old = btn.textContent; btn.disabled = true; btn.textContent = T('正在导出…', 'Exporting…'); try {
-    await document.fonts.ready;
-    const el = $('poster');
-    const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-    const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-    const ratio = Math.min(194 / canvas.width, 281 / canvas.height);
-    const w = canvas.width * ratio, h = canvas.height * ratio;
-    pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', (210 - w) / 2, 8, w, h);
-    pdf.save('IHG-Match-Card.pdf');
+const analysisStages = [
+    ['读取项目资料','Reading project brief','识别资产、区位与目标客群','Identifying asset, location and target segments'],
+    ['匹配品牌能力','Matching brand capabilities','筛选与项目特征相关的品牌规则','Selecting brand rules relevant to the project'],
+    ['分析增长机会','Analyzing growth opportunities','根据商业目标排序潜在机会','Prioritizing opportunities against commercial objectives'],
+    ['梳理商业价值','Evaluating commercial hypotheses','整理收益机制、投入条件与验证指标','Organizing value mechanisms, investment conditions and validation metrics'],
+    ['生成匹配卡','Generating your Match Card','整理双语洞察与行动建议','Preparing bilingual insights and next steps']
+];
+let analysisToken=0, analysisStage=0, analysisPercent=0;
+function analysisMarkup() {
+    return intro('正在生成项目增长洞察','Generating project growth insights','本地规则分析演示 · 非实时 AI 或市场研究','Local rule-based analysis demo · not live AI or market research')+`<div class="progresspanel"><div class="progressmeta"><span>${T('分析进度','Analysis progress')}</span><span id="progressnum">${analysisPercent}%</span></div><div class="progresstrack" role="progressbar" aria-label="${T('分析进度','Analysis progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${analysisPercent}"><div class="progressfill" style="width:${analysisPercent}%"></div></div><div id="progressstages" aria-live="polite">${analysisStages.map(([z,e,dz,de],i)=>`<div class="progressstage ${i<analysisStage?'finished':i===analysisStage?'current':''}"><span class="stageicon">${i<analysisStage?'✓':i===analysisStage?'':i+1}</span><div><strong>${T(z,e)}</strong><div class="sub">${T(dz,de)}</div></div></div>`).join('')}</div></div>`;
 }
-catch (e) {
-    alert(T('PDF 导出失败，请检查网络连接后重试。', 'PDF export failed. Check your internet connection and try again.'));
+function analyze() {
+    mode='analyzing'; const token=++analysisToken; analysisStage=0; analysisPercent=0; render(); window.scrollTo(0,0);
+    const began=Date.now(), duration=6500;
+    const tick=setInterval(()=>{
+        if(mode!=='analyzing'||token!==analysisToken){clearInterval(tick);return;}
+        const p=Math.min(100,Math.floor((Date.now()-began)/duration*100));
+        const stage=Math.min(5,Math.floor(p/20));
+        if(stage!==analysisStage){analysisStage=stage; const old=$('progressstages'); const temp=document.createElement('div'); temp.innerHTML=analysisMarkup(); if(old)old.innerHTML=temp.querySelector('#progressstages').innerHTML;}
+        analysisPercent=p; const track=document.querySelector('.progresstrack'); if(track){track.setAttribute('aria-valuenow',p); track.firstElementChild.style.width=p+'%';} if($('progressnum'))$('progressnum').textContent=p+'%';
+        if(p===100){clearInterval(tick);setTimeout(()=>{if(mode==='analyzing'&&token===analysisToken){go(5);store();}},550);}
+    },100);
 }
-finally {
-    btn.disabled = false;
-    btn.textContent = old;
-} }
+
+// ===== Project characteristic library (bilingual demand hypotheses) =====
+const projectSignals = [
+  [
+    "heritage",
+    "历史|古建筑|老建筑|文保|文化|街区|heritage|historic|culture|cultural|old building",
+    "文化探索与特色体验可能形成住宿溢价，也可吸引本地访客。",
+    "Cultural discovery may support a room premium and attract local visitors."
+  ],
+  [
+    "business",
+    "商务|写字楼|产业园|办公|商旅|企业|business|office|corporate|industrial park",
+    "企业协议客户与工作日住宿可能形成稳定的基础需求。",
+    "Corporate accounts and weekday stays may provide a recurring demand base."
+  ],
+  [
+    "transit",
+    "高铁|机场|交通枢纽|车站|中转|airport|railway|high-speed rail|transit|station",
+    "早晚班次及中转旅客可能带来短停、过夜与便捷服务需求。",
+    "Early departures, late arrivals and transfers may create demand for short stays and convenient services."
+  ],
+  [
+    "leisure",
+    "景区|度假|自然|旅游|休闲|海滨|山景|resort|leisure|scenic|tourism|beach|nature",
+    "周末及假期需求可能通过组合体验延长停留时间，但需验证淡旺季差异。",
+    "Weekend and holiday demand may support bundled experiences and longer stays; seasonality needs validation."
+  ],
+  [
+    "conversion",
+    "改造|存量|翻新|转换|旧酒店|conversion|renovation|existing hotel|refurbish",
+    "现有资产的空间与设施复用可能降低改造投入，但需评估品牌标准差距。",
+    "Reusing existing facilities may reduce conversion investment, subject to a brand-standard gap assessment."
+  ],
+  [
+    "longstay",
+    "长住|公寓|外派|驻场|长租|extended stay|long stay|long-stay|apartment|relocation",
+    "外派及阶段性居住客群可能带来更长入住周期与较低周转成本。",
+    "Relocation and temporary-residence demand may support longer stays and lower room turnover costs."
+  ],
+  [
+    "retail",
+    "商场|购物|商业综合体|商圈|商业街|本地商户|mixed-use|retail|shopping|mall|commercial streets|commercial district",
+    "周边商业客流可能转化为餐饮、活动与住宿消费，需验证实际导流能力。",
+    "Nearby retail traffic may convert into dining, event and room revenue; actual cross-traffic needs testing."
+  ],
+  [
+    "health",
+    "医院|医疗|康养|健康|运动|健身|wellness|fitness|hospital|medical|health",
+    "康养、运动或陪护需求可能形成差异化住宿场景，具体客群需进一步确认。",
+    "Wellness, sport or caregiver demand may create differentiated stay occasions; the actual segment needs confirmation."
+  ],
+  [
+    "family",
+    "家庭|亲子|儿童|乐园|family|children|kids|theme park",
+    "家庭客群可能更重视多人入住、便利餐饮和一站式活动，从而提高组合消费。",
+    "Families may value multi-guest rooms, convenient dining and bundled activities, creating package revenue."
+  ],
+  [
+    "premium",
+    "奢华|高端|高净值|地标|旗舰|luxury|premium|high-net-worth|landmark",
+    "高消费客群可能为专属服务及稀缺体验支付溢价，但需验证支付意愿。",
+    "High-spending guests may pay for exclusive service and scarce experiences; willingness to pay must be tested."
+  ],
+  [
+    "events",
+    "会议|会展|宴会|活动|婚礼|mice|conference|meeting|banquet|wedding|event",
+    "团体活动可能带动客房、餐饮及场地收入，需核实场地容量与需求周期。",
+    "Group events may combine room, catering and venue revenue, subject to capacity and demand cycles."
+  ],
+  [
+    "design",
+    "设计|艺术|精品|个性|独立酒店|特色建筑|design|art gallery|artist|boutique|independent hotel|distinctive",
+    "独特设计与资产个性可能建立非价格竞争优势，并吸引体验型消费者。",
+    "Distinctive design and asset identity may create non-price differentiation and attract experience-led guests."
+  ]
+];
+
+// ===== Commercial objectives =====
+const marketDepth = {
+  "heritage": [
+    "核实文化客源是过夜需求还是日间访客，分别对比周末间夜与本地消费；文化资源丰富不代表住宿需求充足。",
+    "Distinguish overnight cultural demand from day visitors; compare weekend room nights and local spending separately. Cultural assets alone do not establish lodging demand."
+  ],
+  "business": [
+    "调查周边企业出差频率、协议采购及会议需求；工作日入住率和企业协议价是判断基础客源的关键。",
+    "Check business travel frequency, procurement and meeting demand; weekday occupancy and negotiated rates help establish base demand."
+  ],
+  "transit": [
+    "按班次、到店时间与停留时长区分中转和目的地客群；交通流量不等于可转化间夜。",
+    "Segment transit and destination guests by schedules, arrival time and stay length; passenger traffic is not automatically convertible room demand."
+  ],
+  "leisure": [
+    "对比周末、节假日及淡季需求，识别能延长停留的体验；避免按旺季客流规划全年投资。",
+    "Compare weekends, holidays and low season; identify experiences that extend stays without sizing year-round investment to peak traffic."
+  ],
+  "conversion": [
+    "盘点可复用设施、剩余寿命和合规缺口，区分资产效率机会与真实新增需求。",
+    "Inventory reusable facilities, remaining life and compliance gaps; separate asset efficiency from actual incremental demand."
+  ],
+  "longstay": [
+    "调查外派、项目驻场及临时居住周期，比较周租承受力和服务成本；长住折扣须由周转节省及入住稳定性支撑。",
+    "Research assignment and temporary residence duration, weekly affordability and service costs; discounts need support from lower turnover and steadier occupancy."
+  ],
+  "retail": [
+    "区分购物客流、办公客及周边居民，测试实际步行导流和消费时段；不以商场总客流预测酒店收入。",
+    "Separate shoppers, office workers and residents; test actual walk-in referrals and spending times instead of treating mall footfall as hotel revenue."
+  ],
+  "health": [
+    "区分运动康养、医疗陪护等不同需求，核实停留周期、预算及服务边界。",
+    "Distinguish fitness and wellness travelers from medical caregivers; verify stay duration, budget and service boundaries."
+  ],
+  "family": [
+    "核实家庭出行人数、周末日期及房型需求，比较每次入住总消费与额外服务成本。",
+    "Verify family party size, weekend dates and room-type needs; compare total spend per stay with additional service costs."
+  ],
+  "premium": [
+    "调查高端客源规模、竞争酒店价格与可感知服务差异；高端区位不必然支持奢华定价。",
+    "Check premium segment size, competitor rates and perceptible service differences; a premium location does not automatically support luxury pricing."
+  ],
+  "events": [
+    "区分本地宴会、企业会议和外地团体，核查场地档期、客房联动与餐饮产能。",
+    "Separate local banquets, corporate meetings and traveling groups; check venue dates, room pickup and catering capacity."
+  ],
+  "design": [
+    "验证特色设计能否带来预订转化、复购或付费体验，而不是将审美偏好直接视为商业溢价。",
+    "Test whether distinctive design drives bookings, repeat visits or paid experiences rather than assuming aesthetic appeal creates a premium."
+  ]
+};
+const growthSignals = [
+  [
+    "revenue",
+    "非客房|餐饮|收入|营收|消费|revenue|dining|food and beverage|ancillary"
+  ],
+  [
+    "occupancy",
+    "入住率|客房|客源|淡季|occupancy|room nights|demand|weekday"
+  ],
+  [
+    "cost",
+    "成本|投资|改造|效率|回报|cost|investment|conversion|efficiency|roi"
+  ],
+  [
+    "premium",
+    "溢价|房价|高端|差异化|premium|adr|rate|differentiation"
+  ],
+  [
+    "partner",
+    "合作|联动|营销|渠道|partnership|marketing|distribution"
+  ]
+];
+
+// ===== Brand capabilities and brand-specific opportunity rules =====
+const brandCapabilities = {
+  "Hotel Indigo": [
+    "邻里叙事、在地设计与探索体验",
+    "Neighborhood storytelling, locally inspired design and discovery"
+  ],
+  "InterContinental": [
+    "国际奢华服务与目的地体验",
+    "International luxury service and destination experiences"
+  ],
+  "Regent": [
+    "私密、精致且个性化的高端体验",
+    "Private, refined and personalized luxury experiences"
+  ],
+  "Crowne Plaza": [
+    "商务住宿、会议与高效工作体验",
+    "Business stays, meetings and productive work experiences"
+  ],
+  "HUALUXE": [
+    "中华待客之道、餐饮与商务社交",
+    "Chinese hospitality, dining and business-social experiences"
+  ],
+  "Holiday Inn": [
+    "家庭友好住宿及多元休闲商务体验",
+    "Family-friendly stays and versatile leisure and business experiences"
+  ],
+  "Holiday Inn Express": [
+    "便捷、标准化的核心住宿体验",
+    "Convenient, standardized essential lodging"
+  ],
+  "voco": [
+    "个性化住宿体验及灵活转换潜力",
+    "Characterful stays and flexible conversion potential"
+  ],
+  "EVEN Hotels": [
+    "健康、运动与平衡生活体验",
+    "Wellness, exercise and balanced living experiences"
+  ],
+  "Kimpton": [
+    "个性设计、餐饮与社交体验",
+    "Individual design, dining and social experiences"
+  ],
+  "Atwell Suites": [
+    "灵活住宿空间与阶段性居住体验",
+    "Flexible accommodation and temporary living experiences"
+  ],
+  "Garner": [
+    "舒适可靠的中端住宿及灵活转换潜力",
+    "Reliable midscale comfort and flexible conversion potential"
+  ],
+  "Noted Collection": [
+    "独立酒店身份、个性体验及品牌体系触达潜力",
+    "Independent hotel identity, distinctive experiences and potential brand-system reach"
+  ]
+};
+const opportunityRules = {
+  "Hotel Indigo": [
+    [
+      "heritage",
+      [
+        "premium",
+        "partner"
+      ],
+      "把历史建筑与邻里叙事转化为可体验的住宿产品",
+      "Turn heritage architecture and neighborhood storytelling into a bookable stay experience",
+      "与本地文化机构试点主题客房及街区导览套餐",
+      "Pilot themed rooms and neighborhood tours with local cultural institutions",
+      "套餐转化率、房价溢价",
+      "Package conversion and rate premium",
+      "将导览作为可选付费升级而非全房型标配，避免低意愿客人承担体验成本；以普通房作对照检验净溢价。",
+      "Sell tours as optional upgrades rather than bundling costs into every room; compare net rate premium against standard rooms."
+    ],
+    [
+      "retail",
+      [
+        "revenue",
+        "partner"
+      ],
+      "以邻里体验连接周边商户与酒店客流",
+      "Connect surrounding merchants and hotel guests through neighborhood experiences",
+      "与特色商户推出联名消费券及周末探索套餐",
+      "Launch co-branded vouchers and weekend discovery packages with local merchants",
+      "核销率、合作收入",
+      "Redemption rate and partnership revenue",
+      "优先选择步行可达且客群互补的商户，按实际核销结算；扣除优惠补贴后仍有增量贡献才扩大合作。",
+      "Choose walkable partners with complementary audiences and settle on redemption; scale only if contribution remains positive after subsidies."
+    ],
+    [
+      "design",
+      [
+        "premium",
+        "revenue"
+      ],
+      "将艺术与设计融入空间体验而非仅作装饰",
+      "Make art and design part of the experience rather than decoration",
+      "邀请本地艺术家策划轮换展览及付费工作坊",
+      "Host rotating exhibitions and paid workshops with local artists",
+      "活动收入、体验满意度",
+      "Event revenue and experience satisfaction",
+      "先用短期展览测试外来客付费需求，避免永久性艺术空间挤占可售面积；比较每平方米贡献与普通公共空间。",
+      "Test paid local demand with temporary exhibits before dedicating permanent space; compare contribution per square metre with ordinary public areas."
+    ],
+    [
+      "leisure",
+      [
+        "occupancy",
+        "partner"
+      ],
+      "以在地探索延伸休闲住宿的停留时间",
+      "Extend leisure stays through locally rooted discovery",
+      "试点两晚住宿加本地体验的周末套餐",
+      "Pilot a two-night weekend stay with local experiences",
+      "平均停留时长、套餐销量",
+      "Length of stay and package sales",
+      "以第二晚体验权益降低单晚离店率，重点填补低需求日期；比较套餐净房价与原本可售的两晚收入。",
+      "Use second-night benefits to reduce one-night departures on soft dates; compare net package rates with displaced two-night room sales."
+    ],
+    [
+      "conversion",
+      [
+        "cost",
+        "premium"
+      ],
+      "保留资产的独特元素并转化为品牌故事",
+      "Preserve distinctive asset features as part of the brand story",
+      "先评估可保留构件，再测试特色房型的支付意愿",
+      "Audit reusable architectural elements and test willingness to pay for signature rooms",
+      "改造投入、特色房价",
+      "Conversion investment and signature-room rates",
+      "按可复用构件及消防机电限制分级，先测特色房型溢价再决定保留投入；不以历史价值直接等同商业回报。",
+      "Grade reusable elements against building-services and safety constraints; test signature-room premium before committing preservation spend."
+    ]
+  ],
+  "InterContinental": [
+    [
+      "premium",
+      [
+        "premium",
+        "revenue"
+      ],
+      "以国际化奢华服务放大地标资产的稀缺性",
+      "Amplify a landmark asset through international luxury service",
+      "试点专属礼宾与高端套房体验组合",
+      "Pilot a curated concierge and premium-suite package",
+      "套房转化率、房价溢价",
+      "Suite conversion and rate premium",
+      "将高成本礼宾服务集中于有支付意愿的套房客群；用套餐增量贡献覆盖专属服务工时，而非仅追求房价。",
+      "Concentrate costly concierge services on willing suite buyers; require package contribution to cover dedicated service hours."
+    ],
+    [
+      "heritage",
+      [
+        "premium",
+        "partner"
+      ],
+      "通过高品质目的地解读提升文化资产价值",
+      "Elevate heritage assets through curated destination interpretation",
+      "与文化机构设计小规模专属参访体验",
+      "Design small-group exclusive visits with cultural institutions",
+      "体验购买率、客单价",
+      "Experience uptake and spend per guest",
+      "以限量预约和专业解说创造稀缺性，避免大众导览稀释定位；先核实文化机构授权及每场服务成本。",
+      "Create scarcity through limited bookings and expert interpretation; verify partner permission and delivery cost before launch."
+    ],
+    [
+      "business",
+      [
+        "occupancy",
+        "premium"
+      ],
+      "以高端商务接待连接企业决策者需求",
+      "Link premium business hospitality to corporate decision-maker demand",
+      "针对重点企业试点行政住宿与高端接待协议",
+      "Pilot executive accommodation and hosting agreements with target companies",
+      "协议间夜、平均房价",
+      "Contracted room nights and ADR",
+      "区别高管接待与普通协议住宿，销售可预订的接待权益；比较合同净贡献与被替代的高价散客收入。",
+      "Separate executive hosting from standard corporate lodging; compare contract contribution with displaced high-rated transient demand."
+    ],
+    [
+      "events",
+      [
+        "revenue",
+        "occupancy"
+      ],
+      "以高端宴会与住宿形成综合接待产品",
+      "Combine premium banquets and stays into integrated hospitality",
+      "设计含住宿、宴会及礼宾服务的活动报价",
+      "Develop event proposals including rooms, banquets and concierge service",
+      "活动转化率、总收入",
+      "Event conversion and total revenue",
+      "以全场活动贡献而非单一场租报价，结合住宿、餐饮与服务成本；在旺日设置最低消费以防挤出散客。",
+      "Price the entire event contribution, not venue hire alone; include rooms, catering and service costs, with minimum spend on peak dates."
+    ],
+    [
+      "leisure",
+      [
+        "premium",
+        "partner"
+      ],
+      "将目的地资源转化为高价值定制行程",
+      "Turn destination assets into high-value curated itineraries",
+      "与优质体验供应商试点私人行程组合",
+      "Pilot private itineraries with quality experience partners",
+      "体验客单价、停留时长",
+      "Experience spend and length of stay",
+      "优先预约制小团体验，按客人实际购买配置服务；验证体验毛利及供应商可靠性再扩大服务范围。",
+      "Start with reservation-only small-group experiences; verify experience margins and supplier reliability before expanding service."
+    ]
+  ],
+  "Regent": [
+    [
+      "premium",
+      [
+        "premium"
+      ],
+      "以私密性与细致服务建立高端差异化",
+      "Differentiate through privacy and refined service",
+      "测试私密入住流程与个性化套房服务",
+      "Test private arrival and personalized suite services",
+      "套房溢价、复购意愿",
+      "Suite premium and repeat intent",
+      "通过预约到店分流与套房专属服务提升私密感；测试付费升级是否覆盖专属人员及低利用率空间。",
+      "Use scheduled arrival and suite-specific service to create privacy; test whether upgrades cover dedicated staff and underused space."
+    ],
+    [
+      "leisure",
+      [
+        "premium",
+        "revenue"
+      ],
+      "以静谧体验提升高端度假价值",
+      "Elevate luxury leisure through tranquil experiences",
+      "试点限量私人餐饮与休憩套餐",
+      "Pilot limited private dining and restorative stay packages",
+      "套餐客单价、满意度",
+      "Package spend and satisfaction",
+      "限制每日可售份数以控制服务负荷；对比住宿与私宴组合贡献及单独出售套房的收益。",
+      "Limit daily package inventory to protect service capacity; compare combined stay and dining contribution against standalone suite sales."
+    ],
+    [
+      "design",
+      [
+        "premium"
+      ],
+      "以精致设计营造稀缺且一致的空间体验",
+      "Create a scarce, cohesive experience through refined design",
+      "测试代表性套房的材质、动线及服务触点",
+      "Test materials, circulation and service touchpoints in a signature suite",
+      "房价接受度、体验评分",
+      "Rate acceptance and experience scores",
+      "优先投资客人可感知的隔音、动线和材质触点；以样板套房测试支付意愿，避免全面装修后才发现溢价不足。",
+      "Prioritize perceptible acoustics, circulation and finishes; use a prototype suite to test willingness to pay before a full renovation."
+    ],
+    [
+      "heritage",
+      [
+        "premium",
+        "partner"
+      ],
+      "将历史空间转化为低密度的专属体验",
+      "Turn heritage spaces into intimate exclusive experiences",
+      "与专业导览方开发预约制私人参访",
+      "Develop reservation-only private visits with specialist guides",
+      "付费体验转化率",
+      "Paid experience conversion",
+      "将私人文化访问与普通旅游产品区隔，核实预约独占性与交通时间；只有服务质量可控且净贡献为正才上线。",
+      "Differentiate private cultural access from ordinary tours; verify exclusivity and travel time, then launch only with controlled quality and positive contribution."
+    ],
+    [
+      "health",
+      [
+        "premium",
+        "revenue"
+      ],
+      "以私密休憩与个性化服务回应高端康养需求",
+      "Address luxury wellness demand through private restorative services",
+      "验证私人休憩及健康餐饮组合的需求",
+      "Validate demand for private relaxation and wellness dining packages",
+      "客单价、使用率",
+      "Spend per guest and utilization",
+      "将康养服务限定在可交付的放松与餐饮体验，不承诺医疗效果；按预约率测算专属空间及人员成本。",
+      "Keep wellness offers within deliverable relaxation and dining, without medical claims; model dedicated space and staffing against bookings."
+    ]
+  ],
+  "Crowne Plaza": [
+    [
+      "business",
+      [
+        "occupancy",
+        "partner"
+      ],
+      "将商务住宿与高效工作场景连接企业需求",
+      "Connect business stays and productive workspaces to corporate demand",
+      "面向周边企业推出协议房价与灵活会议套餐",
+      "Offer local companies contracted rates and flexible meeting packages",
+      "协议间夜、工作日入住率",
+      "Contracted room nights and weekday occupancy",
+      "以企业年度间夜和小型会议需求组合谈判，设置最低使用承诺；监测工作日净房价及低需求日期新增间夜。",
+      "Negotiate annual room nights together with small meetings and minimum usage commitments; track weekday net rates and incremental soft-date nights."
+    ],
+    [
+      "events",
+      [
+        "revenue",
+        "occupancy"
+      ],
+      "通过会议服务整合场地、住宿与餐饮收入",
+      "Integrate venue, room and catering revenue through meetings",
+      "试点半日会议加客房及茶歇的一站式报价",
+      "Pilot half-day meeting packages with rooms and refreshments",
+      "会议转化率、每场总收入",
+      "Meeting conversion and revenue per event",
+      "把半天空闲会议时段作为独立可售库存，按人数设置餐饮最低消费；核算每可售会议室小时贡献。",
+      "Sell idle half-day meeting slots as separate inventory with per-person catering minimums; track contribution per available meeting-room hour."
+    ],
+    [
+      "transit",
+      [
+        "occupancy"
+      ],
+      "以高效商旅服务承接短停商务客群",
+      "Capture short business stays with efficient travel services",
+      "试点早班出发早餐及短时工作空间组合",
+      "Pilot early-departure breakfast and short-use workspaces",
+      "短住转化率、工作空间使用率",
+      "Short-stay conversion and workspace use",
+      "按航班或车次需求峰值安排早餐及办公空间，避免全天加人；测试短时服务收入能否覆盖额外班次。",
+      "Schedule breakfast and workspaces around departure peaks rather than staffing all day; test whether short-use revenue covers extra shifts."
+    ],
+    [
+      "retail",
+      [
+        "revenue",
+        "partner"
+      ],
+      "将公共空间与周边商务社交需求连接",
+      "Connect public spaces to nearby business networking demand",
+      "与园区或商户合办小型商务交流活动",
+      "Co-host small business networking events with local partners",
+      "场地收入、活动复购",
+      "Venue revenue and repeat bookings",
+      "把本地企业活动视为销售线索来源，记录活动到协议客户的转化；若仅有低毛利餐饮消费则缩减投入。",
+      "Treat local business events as sales lead generation; track conversion to corporate accounts and reduce spend if they yield only low-margin dining."
+    ],
+    [
+      "conversion",
+      [
+        "cost",
+        "occupancy"
+      ],
+      "优先改造影响商务体验的功能空间",
+      "Prioritize conversion work that improves business functionality",
+      "评估会议设备、网络及客房工作区改造回报",
+      "Assess returns on meeting technology, connectivity and room work areas",
+      "改造成本、会议收入",
+      "Conversion cost and meeting revenue",
+      "先测会议室利用率及企业客户流失原因，再选设备升级；以新增会议贡献而非设备数量评估投资回收。",
+      "Measure meeting-room utilization and lost-account reasons before equipment upgrades; assess payback on incremental meeting contribution."
+    ]
+  ],
+  "HUALUXE": [
+    [
+      "events",
+      [
+        "revenue",
+        "occupancy"
+      ],
+      "以中华待客之道打造具有文化辨识度的宴会体验",
+      "Create culturally distinctive banquets through Chinese hospitality",
+      "试点节庆宴会及企业答谢宴组合",
+      "Pilot festival banquets and corporate appreciation dinners",
+      "宴会订单、餐饮客单价",
+      "Banquet bookings and dining spend",
+      "以宴会菜单、桌数及客房联动计算整单利润；错峰承接企业答谢与节庆活动，减少高峰厨房产能冲突。",
+      "Model whole-event profit from menus, tables and room pickup; schedule corporate and festival events to avoid kitchen bottlenecks."
+    ],
+    [
+      "heritage",
+      [
+        "premium",
+        "partner"
+      ],
+      "将地方礼仪与饮食文化融入待客体验",
+      "Integrate local customs and culinary culture into hospitality",
+      "与本地非遗或餐饮伙伴开发节庆主题餐叙",
+      "Develop festival dining experiences with local heritage or culinary partners",
+      "主题活动销量、餐饮收入",
+      "Themed event sales and dining revenue",
+      "将节庆餐饮开发为可复购的本地消费产品，而非一次性装饰；核算食材、厨师工时及回头客比例。",
+      "Build repeatable seasonal dining products rather than one-off decoration; track ingredients, chef hours and repeat visits."
+    ],
+    [
+      "business",
+      [
+        "occupancy",
+        "revenue"
+      ],
+      "以中式商务接待强化企业客户关系",
+      "Strengthen corporate relationships through Chinese-style hosting",
+      "试点商务包间、住宿与会议的组合协议",
+      "Pilot corporate packages with private dining, rooms and meetings",
+      "企业订单、包间使用率",
+      "Corporate bookings and private-room use",
+      "以企业接待需求切入协议销售，组合私宴与住宿但分别核算贡献；避免低房价折扣吞噬宴会利润。",
+      "Enter corporate accounts through hosting needs; track private dining and lodging contribution separately to prevent room discounts eroding banquet profit."
+    ],
+    [
+      "retail",
+      [
+        "revenue",
+        "partner"
+      ],
+      "以餐饮及社交场景吸引非住店本地消费者",
+      "Attract local non-staying guests through dining and social occasions",
+      "推出本地客群专属茶叙及节庆餐饮活动",
+      "Launch local tea gatherings and seasonal dining events",
+      "非住店餐饮收入、复购率",
+      "Non-guest dining revenue and repeat visits",
+      "在餐饮低谷时段推出预约茶聚，以附近居民及办公客为测试对象；比较新增消费与服务人工成本。",
+      "Offer booked tea gatherings during dining troughs to nearby residents and workers; compare incremental spend with labor costs."
+    ],
+    [
+      "premium",
+      [
+        "premium",
+        "revenue"
+      ],
+      "以精致中式服务提升高端社交接待价值",
+      "Elevate premium social hosting through refined Chinese service",
+      "测试定制菜单及预约制私人餐叙",
+      "Test bespoke menus and reservation-only private dining",
+      "餐饮客单价、预订率",
+      "Dining spend and booking rate",
+      "用预订及订金控制高规格菜单备货风险；按包间小时贡献判断是否优于常规宴请。",
+      "Use reservations and deposits to control premium menu inventory risk; compare private-room contribution per hour against ordinary banquets."
+    ]
+  ],
+  "Holiday Inn": [
+    [
+      "family",
+      [
+        "occupancy",
+        "revenue"
+      ],
+      "以家庭友好体验降低多人出行的决策成本",
+      "Make multi-person travel easier through family-friendly experiences",
+      "试点家庭房、儿童餐饮与周边活动组合",
+      "Pilot family rooms, children's dining and local activity bundles",
+      "家庭套餐销量、客单价",
+      "Family package sales and spend",
+      "以家庭每次入住总贡献而非单房价优化套餐，计入儿童餐饮及额外清洁；先验证周末多人入住需求。",
+      "Optimize total family-stay contribution rather than room rate alone, including children's dining and extra cleaning; verify weekend multi-guest demand."
+    ],
+    [
+      "leisure",
+      [
+        "occupancy",
+        "partner"
+      ],
+      "以便利住宿和休闲组合延长周末停留",
+      "Extend weekend stays through convenient accommodation and leisure bundles",
+      "与景区合作推出住宿及门票套餐",
+      "Partner with attractions on room-and-ticket packages",
+      "周末入住率、平均停留时长",
+      "Weekend occupancy and length of stay",
+      "锁定景点票务配额及取消条款，将套餐投放到低入住日期；比较扣除票务成本后的新增间夜贡献。",
+      "Secure attraction ticket allotments and cancellation terms; target low-occupancy dates and compare incremental room contribution after ticket costs."
+    ],
+    [
+      "business",
+      [
+        "occupancy"
+      ],
+      "以多元住宿需求平衡工作日与周末客源",
+      "Balance weekday and weekend demand through versatile accommodation",
+      "面向企业试点平日协议价并保留周末家庭产品",
+      "Pilot weekday corporate rates alongside weekend family offers",
+      "工作日及周末入住率",
+      "Weekday and weekend occupancy",
+      "将商务工作日与家庭周末分开定价及营销，降低单一客源波动；核实两类需求是否真正互补。",
+      "Price and market weekday business and weekend families separately to reduce segment concentration; verify that demand is truly complementary."
+    ],
+    [
+      "retail",
+      [
+        "partner",
+        "revenue"
+      ],
+      "以家庭餐饮与商业配套形成便利消费场景",
+      "Connect family dining with convenient retail amenities",
+      "与周边商场设计亲子消费及餐饮联动",
+      "Create family shopping and dining promotions with nearby malls",
+      "合作核销率、餐饮收入",
+      "Partner redemption and dining revenue",
+      "采用商场核销券验证家庭导流，而非为所有客人提供折扣；衡量合作补贴后的家庭客单贡献。",
+      "Use mall voucher redemption to test family referrals rather than discounting every stay; measure family contribution after subsidies."
+    ],
+    [
+      "transit",
+      [
+        "occupancy"
+      ],
+      "以舒适便利住宿服务跨城家庭及商旅客群",
+      "Serve intercity families and business travelers with convenient stays",
+      "试点晚到入住与早出发早餐组合",
+      "Pilot late-arrival stays and early-departure breakfast packages",
+      "过夜订单、满意度",
+      "Overnight bookings and satisfaction",
+      "针对晚到早走客群测试快速入住及可携带早餐；按峰值配置人员，避免便利服务增加全天固定成本。",
+      "Test rapid check-in and portable breakfast for late arrivals and early departures; staff to peaks rather than adding all-day fixed cost."
+    ]
+  ],
+  "Holiday Inn Express": [
+    [
+      "transit",
+      [
+        "occupancy",
+        "cost"
+      ],
+      "以便捷住宿和核心服务匹配短停需求",
+      "Match short-stay demand with efficient essential services",
+      "测试早出发早餐及快速退房流程",
+      "Test early-departure breakfast and express checkout processes",
+      "短住入住率、办理时长",
+      "Short-stay occupancy and processing time",
+      "将便利性转化为更低的误点与等待风险，而非昂贵附加设施；跟踪退房耗时、早餐浪费与净房价。",
+      "Convert convenience into lower waiting and missed-departure risk, not costly extras; track checkout time, breakfast waste and net room rate."
+    ],
+    [
+      "business",
+      [
+        "occupancy",
+        "cost"
+      ],
+      "以标准化核心住宿满足高频商旅需求",
+      "Meet frequent business travel needs through standardized essentials",
+      "为周边企业试点高频住宿协议及简化报销流程",
+      "Pilot frequent-stay contracts and simplified expense documentation",
+      "协议间夜、获客成本",
+      "Contracted room nights and acquisition cost",
+      "以高频企业客的报销便利及稳定体验争取复购；限定协议折扣日期，比较获客成本和复购间夜。",
+      "Win repeat corporate stays through predictable service and easier expense handling; restrict discounted dates and compare acquisition cost with repeat nights."
+    ],
+    [
+      "conversion",
+      [
+        "cost"
+      ],
+      "以核心住宿功能为重点筛选改造投资",
+      "Focus conversion investment on essential stay functions",
+      "优先评估床品、卫浴、早餐与网络的投入缺口",
+      "Prioritize investment gaps in beds, bathrooms, breakfast and connectivity",
+      "单房改造成本、运营效率",
+      "Conversion cost per room and operating efficiency",
+      "先补核心住宿标准缺口，推迟不影响核心体验的装饰支出；测算每间可售房改造成本与停业损失。",
+      "Close essential lodging standard gaps before cosmetic spending; model conversion cost per sellable room and lost trading days."
+    ],
+    [
+      "leisure",
+      [
+        "occupancy"
+      ],
+      "以便捷住宿承接重视出游效率的客群",
+      "Capture efficiency-minded leisure travelers with convenient stays",
+      "试点景区交通指引与早餐住宿组合",
+      "Pilot attraction transport guidance and breakfast-inclusive stays",
+      "周末入住率、预订转化",
+      "Weekend occupancy and booking conversion",
+      "用清晰交通指引降低游客出行摩擦，无需自建重资产接驳；验证早餐套餐是否带来新增预订。",
+      "Reduce visitor travel friction with clear guidance rather than capital-heavy shuttles; test whether breakfast-inclusive offers add bookings."
+    ],
+    [
+      "retail",
+      [
+        "partner",
+        "cost"
+      ],
+      "借助周边成熟配套补充核心住宿服务",
+      "Use surrounding amenities to complement essential lodging",
+      "建立附近餐饮及便利服务的推荐清单与合作优惠",
+      "Create a local dining and essentials guide with partner offers",
+      "优惠使用率、宾客满意度",
+      "Offer usage and guest satisfaction",
+      "以低成本合作指南替代自建餐饮场景，保持服务简洁；核实导流是否改善满意度及直接复购。",
+      "Use low-cost partner guides instead of building extensive dining facilities; verify whether referrals improve satisfaction and direct repeat bookings."
+    ]
+  ],
+  "voco": [
+    [
+      "conversion",
+      [
+        "cost",
+        "premium"
+      ],
+      "以灵活转换思路保留资产特色并优化住宿体验",
+      "Preserve asset character while upgrading the stay through a flexible conversion approach",
+      "逐项评估可保留设施与关键体验升级的投资优先级",
+      "Audit reusable facilities and prioritize investments in key experience upgrades",
+      "单房改造成本、房价改善",
+      "Conversion cost per room and rate improvement",
+      "分项比较复用、局部升级与更换成本，纳入停业期间损失及品牌标准差距；以增量经营现金流判断改造路径。",
+      "Compare reuse, selective upgrade and replacement costs including downtime and brand-standard gaps; choose the path on incremental operating cash flow."
+    ],
+    [
+      "heritage",
+      [
+        "premium",
+        "cost"
+      ],
+      "以个性化体验延续历史资产的独特身份",
+      "Preserve heritage identity through distinctive experiences",
+      "保留代表性建筑元素并试点特色房型",
+      "Retain signature architecture and pilot distinctive room types",
+      "改造节省、特色房价",
+      "Conversion savings and signature-room rates",
+      "以少量特色房测试历史元素的付费价值，同时核查维护与合规成本；保留不等于免投资。",
+      "Test willingness to pay for heritage elements in a small room subset while checking maintenance and compliance costs; retention is not free."
+    ],
+    [
+      "design",
+      [
+        "premium",
+        "revenue"
+      ],
+      "以轻松个性化的公共空间增强体验辨识度",
+      "Differentiate through relaxed, characterful public spaces",
+      "将可复用公共空间试点为社交轻餐饮区域",
+      "Pilot reusable public space as a social and light-dining area",
+      "空间使用率、非客房收入",
+      "Space use and ancillary revenue",
+      "先用可移动家具试运营闲置空间，按时段计算餐饮贡献及人工；有稳定需求才进行固定装修。",
+      "Pilot idle space with movable furniture; measure dining contribution and labor by time slot before permanent refurbishment."
+    ],
+    [
+      "business",
+      [
+        "occupancy"
+      ],
+      "以灵活舒适体验拓展商务及休闲复合客群",
+      "Attract blended business and leisure demand through flexible comfort",
+      "测试工作日企业住宿与周末休闲双产品",
+      "Test weekday corporate stays and weekend leisure offers",
+      "分时段入住率、平均房价",
+      "Occupancy by period and ADR",
+      "利用既有设施同时服务工作日企业客与周末休闲客，分开销售库存；测试是否减少淡时空置而非相互替代。",
+      "Use existing facilities for weekday corporate and weekend leisure segments with separate inventory; test whether demand fills gaps rather than displacing bookings."
+    ],
+    [
+      "retail",
+      [
+        "revenue",
+        "partner"
+      ],
+      "以特色公共空间连接本地消费场景",
+      "Connect characterful public spaces with local spending occasions",
+      "与周边商户试点周末社交活动及轻餐饮",
+      "Pilot weekend social events and light dining with local merchants",
+      "活动收入、非住店客流",
+      "Event revenue and non-guest traffic",
+      "以短期活动验证社区客流，避免提前扩建厨房或公共空间；按活动净贡献及复购决定投入。",
+      "Use temporary events to validate community traffic before expanding kitchens or public areas; invest based on net event contribution and repeat visits."
+    ]
+  ],
+  "EVEN Hotels": [
+    [
+      "health",
+      [
+        "revenue",
+        "premium"
+      ],
+      "将运动、休憩与健康生活融入住宿体验",
+      "Integrate exercise, rest and healthy living into stays",
+      "与本地运动或健康餐饮伙伴试点健康住宿套餐",
+      "Pilot wellness stay packages with local fitness or healthy dining partners",
+      "套餐购买率、设施使用率",
+      "Package uptake and facility use",
+      "区分健身客与医疗陪护客需求，先选择低固定成本的合作服务；测试付费使用率及每间夜附加贡献。",
+      "Separate fitness demand from medical caregiver demand; start with low-fixed-cost partners and test paid usage and ancillary contribution per night."
+    ],
+    [
+      "business",
+      [
+        "occupancy",
+        "premium"
+      ],
+      "以保持日常健康习惯的体验服务高频商旅",
+      "Support frequent business travelers in maintaining wellness routines",
+      "向企业客户测试运动便利及健康餐饮组合",
+      "Test convenient exercise and healthy dining offers with corporate clients",
+      "协议间夜、复购率",
+      "Contracted room nights and repeat stays",
+      "将健康体验嵌入商旅时间表，重点测试早晚短时使用；以企业续约和净间夜收入衡量，而非设施数量。",
+      "Fit wellness into business travel schedules and test short early or late usage; measure account renewals and net room revenue, not facility count."
+    ],
+    [
+      "leisure",
+      [
+        "revenue",
+        "partner"
+      ],
+      "将自然及运动资源延伸为活力休闲体验",
+      "Extend nature and sports assets into active leisure experiences",
+      "与户外活动供应商试点周末运动住宿套餐",
+      "Pilot active weekend stay packages with outdoor activity providers",
+      "套餐销量、停留时长",
+      "Package sales and length of stay",
+      "按天气与活动强度设计可替代行程，采用预约合作避免闲置装备；检验套餐毛利和取消率。",
+      "Design weather and intensity alternatives and use booked partners to avoid idle equipment; check package margins and cancellation rates."
+    ],
+    [
+      "longstay",
+      [
+        "occupancy",
+        "revenue"
+      ],
+      "以可持续的健康日常提升阶段性住宿吸引力",
+      "Make temporary stays more attractive through sustainable wellness routines",
+      "试点多晚住宿与健康餐饮及运动计划组合",
+      "Pilot multi-night stays with healthy dining and exercise plans",
+      "平均停留时长、餐饮收入",
+      "Length of stay and dining revenue",
+      "将多夜计划作为留住客人的服务而非每日昂贵课程；追踪续住率、使用频次与每周服务成本。",
+      "Use multi-night plans to retain guests rather than deliver expensive daily classes; track extensions, usage and weekly service cost."
+    ],
+    [
+      "retail",
+      [
+        "partner",
+        "revenue"
+      ],
+      "以健康社交体验连接周边生活方式消费",
+      "Connect local lifestyle spending through wellness social experiences",
+      "与附近健身机构联合开展预约制运动活动",
+      "Co-host bookable fitness sessions with nearby studios",
+      "活动转化率、合作收入",
+      "Event conversion and partnership revenue",
+      "以预约分成方式引入附近健身资源，减少自建面积压力；仅在稳定利用率和贡献为正时增加场次。",
+      "Use booked revenue-sharing sessions with nearby studios to limit dedicated floor area; add slots only with steady utilization and positive contribution."
+    ]
+  ],
+  "Kimpton": [
+    [
+      "design",
+      [
+        "premium",
+        "revenue"
+      ],
+      "将个性化设计转化为可消费的生活方式体验",
+      "Turn individual design into a marketable lifestyle experience",
+      "与设计师策划主题空间及限时品牌联名活动",
+      "Curate themed spaces and limited-time collaborations with designers",
+      "活动收入、特色房价",
+      "Event revenue and signature-room rates",
+      "把设计联名作为可限量销售的客房或活动产品，避免单纯提高装修预算；测试付费转化和联名成本。",
+      "Turn design collaborations into limited bookable rooms or events rather than larger decoration budgets; test paid conversion and collaboration cost."
+    ],
+    [
+      "heritage",
+      [
+        "premium",
+        "revenue"
+      ],
+      "以特色建筑与餐饮社交塑造城市生活方式场所",
+      "Use distinctive heritage architecture and dining to create an urban lifestyle venue",
+      "试点面向本地客群的特色餐叙与文化活动",
+      "Pilot signature dining and cultural gatherings for locals",
+      "非住店餐饮收入、活动订单",
+      "Non-guest dining revenue and event bookings",
+      "利用历史空间形成对本地客开放的独特餐饮场景；分开追踪住客和外来客贡献，核实厨房及噪声承载。",
+      "Use heritage spaces for distinctive dining open to locals; separate resident and non-resident contribution and check kitchen capacity and noise constraints."
+    ],
+    [
+      "retail",
+      [
+        "revenue",
+        "partner"
+      ],
+      "通过餐饮与社交体验吸引周边本地消费",
+      "Attract neighborhood spending through dining and social experiences",
+      "与本地创意品牌举办联名餐饮及社交活动",
+      "Host co-branded dining and social events with local creative businesses",
+      "本地客流、复购率",
+      "Local traffic and repeat visits",
+      "与互补创意品牌共享获客成本，按预订而非曝光结算；追踪活动后餐饮复购及扣除分成的利润。",
+      "Share acquisition costs with complementary creative brands and settle on bookings, not impressions; track dining repeat visits and profit after revenue share."
+    ],
+    [
+      "events",
+      [
+        "revenue",
+        "premium"
+      ],
+      "将特色空间转化为个性化小型活动产品",
+      "Turn distinctive spaces into personalized small-event offerings",
+      "测试设计展览、私人聚会及定制餐饮报价",
+      "Test pricing for exhibitions, private gatherings and custom dining",
+      "场地收入、活动客单价",
+      "Venue revenue and event spend",
+      "针对小型高价值活动按场地时段及餐饮最低消费报价；避免活动挤出更高利润的常规餐饮或客房。",
+      "Price small high-value events by venue time and minimum dining spend; avoid displacing more profitable regular dining or rooms."
+    ],
+    [
+      "leisure",
+      [
+        "occupancy",
+        "revenue"
+      ],
+      "以生活方式体验延伸城市休闲住宿价值",
+      "Extend urban leisure stay value through lifestyle experiences",
+      "试点周末住宿与特色餐饮、社交体验组合",
+      "Pilot weekend stays bundled with signature dining and social experiences",
+      "周末入住率、餐饮收入",
+      "Weekend occupancy and dining revenue",
+      "把周末社交体验卖给本地客和外地住客的不同需求，限制优惠日期；比较净套餐收益与原有消费。",
+      "Sell weekend social experiences to locals and staying visitors separately, restricting discounts to soft dates; compare net package yield with baseline spend."
+    ]
+  ],
+  "Atwell Suites": [
+    [
+      "longstay",
+      [
+        "occupancy",
+        "cost"
+      ],
+      "以灵活住宿空间匹配阶段性居住需求",
+      "Match temporary-residence demand with flexible accommodation spaces",
+      "测试周租及多周入住报价和长住服务组合",
+      "Test weekly and multi-week rates with extended-stay service bundles",
+      "平均停留时长、单间周转成本",
+      "Length of stay and turnover cost per room",
+      "按入住周数设计阶梯价格与清洁频率，核算每周贡献而非单日房价；设置续住及提前离店条款。",
+      "Tier rates and housekeeping by length of stay; calculate weekly contribution instead of nightly rate and define extension and early-departure terms."
+    ],
+    [
+      "business",
+      [
+        "occupancy",
+        "partner"
+      ],
+      "以住宿与工作空间支持外派及项目团队",
+      "Support relocated employees and project teams through living and work spaces",
+      "与周边企业试点项目团队长住协议",
+      "Pilot project-team extended-stay contracts with nearby companies",
+      "协议间夜、平均停留时长",
+      "Contracted room nights and length of stay",
+      "通过项目周期锁定团队间夜，核实人员更替及结算责任；用实际兑现间夜和减少的周转成本评估合同。",
+      "Secure project-team nights around assignment cycles, clarifying staff turnover and billing; assess realized nights and reduced turnover costs."
+    ],
+    [
+      "conversion",
+      [
+        "cost",
+        "occupancy"
+      ],
+      "以空间灵活性评估现有资产的长住转换潜力",
+      "Assess existing asset conversion potential through spatial flexibility",
+      "测算房型布局调整与长住收益的可行性",
+      "Model layout adaptation and extended-stay revenue feasibility",
+      "单房改造成本、长住入住率",
+      "Conversion cost per room and extended-stay occupancy",
+      "先验证房间布局是否满足长住储物、办公和生活需求，测算改造后房量损失与周租贡献，再决定投入。",
+      "Check whether layouts support storage, work and living; model room-count loss and weekly contribution before conversion spend."
+    ],
+    [
+      "retail",
+      [
+        "partner",
+        "occupancy"
+      ],
+      "利用生活配套增强阶段性居住的便利性",
+      "Use everyday amenities to improve temporary living convenience",
+      "与周边生活服务商建立长住客群优惠及指引",
+      "Establish local service discounts and guidance for extended-stay guests",
+      "优惠使用率、续住率",
+      "Offer usage and stay extensions",
+      "以洗衣、餐饮等高频生活需求建立本地合作，按使用量结算；用续住率检验服务价值而非堆叠权益。",
+      "Partner on recurring laundry and dining needs and settle on usage; use extensions to test value rather than piling on perks."
+    ],
+    [
+      "health",
+      [
+        "occupancy"
+      ],
+      "在存在陪护需求时以灵活空间支持多晚住宿",
+      "Support multi-night stays through flexible spaces where caregiver demand exists",
+      "先验证医院陪护客源，再测试多晚住宿报价",
+      "Validate caregiver demand before testing multi-night rates",
+      "多晚订单、平均停留时长",
+      "Multi-night bookings and length of stay",
+      "核实陪护实际停留周期、医院交通和价格承受力，提供灵活续住与退订，不假设医疗机构已有合作。",
+      "Verify caregiver stay length, hospital access and affordability; offer flexible extensions and cancellation without assuming institutional agreements."
+    ]
+  ],
+  "Garner": [
+    [
+      "conversion",
+      [
+        "cost",
+        "occupancy"
+      ],
+      "以舒适可靠的核心住宿和转换思路提升存量资产效率",
+      "Improve existing asset efficiency through reliable essentials and a conversion-led approach",
+      "评估可复用设施并优先投入影响睡眠与清洁体验的项目",
+      "Audit reusable facilities and prioritize investments in sleep and cleanliness",
+      "单房改造成本、满意度",
+      "Conversion cost per room and satisfaction",
+      "以每间房核心体验缺口和停业天数制定改造优先级；比较节省的资本投入与预期净房价，避免过度翻新。",
+      "Prioritize conversion by core room-experience gaps and downtime; compare capital savings with expected net rates and avoid over-refurbishment."
+    ],
+    [
+      "transit",
+      [
+        "occupancy",
+        "cost"
+      ],
+      "以可靠实惠的住宿承接短停和过夜需求",
+      "Capture short and overnight demand through reliable value-oriented stays",
+      "测试晚到早走客群的住宿报价与便利服务",
+      "Test pricing and convenient services for late arrivals and early departures",
+      "过夜入住率、获客成本",
+      "Overnight occupancy and acquisition cost",
+      "以稳定睡眠与便捷到离店争取短停客，按需求高峰配置服务；比较净房价与额外夜班成本。",
+      "Win short stays through reliable sleep and convenient arrival and departure; staff to peaks and compare net room rates with extra overnight labor."
+    ],
+    [
+      "business",
+      [
+        "occupancy",
+        "cost"
+      ],
+      "以中端性价比满足价格敏感的高频商旅",
+      "Serve price-sensitive frequent business travelers with midscale value",
+      "针对周边中小企业试点高频住宿协议",
+      "Pilot frequent-stay contracts with nearby small and midsize companies",
+      "协议间夜、每间夜收益",
+      "Contracted room nights and revenue per room night",
+      "聚焦价格敏感的中小企业高频需求，设置可兑现间夜承诺；计算协议折扣后贡献及获客成本。",
+      "Target frequent value-sensitive SME stays with realizable volume commitments; calculate post-discount contribution and acquisition cost."
+    ],
+    [
+      "leisure",
+      [
+        "occupancy"
+      ],
+      "以舒适实惠的住宿降低休闲出游成本",
+      "Lower the accommodation cost of leisure trips through comfortable value",
+      "测试周末住宿与本地游览信息组合",
+      "Test weekend room offers with local visitor information",
+      "周末入住率、转化率",
+      "Weekend occupancy and conversion",
+      "以实用住宿作为景点行程的低摩擦配套，而非投入高成本体验设施；测试低需求周末的新增间夜。",
+      "Position practical lodging as a low-friction base for sightseeing instead of costly attractions; test incremental nights on soft weekends."
+    ],
+    [
+      "retail",
+      [
+        "partner",
+        "cost"
+      ],
+      "以周边便利配套补充精简住宿运营",
+      "Complement streamlined lodging operations with nearby amenities",
+      "与周边餐饮商户建立宾客优惠合作",
+      "Arrange guest discounts with nearby dining businesses",
+      "合作使用率、宾客满意度",
+      "Partner usage and guest satisfaction",
+      "通过周边餐饮合作补足便利性，避免自建重餐饮；用核销及满意度检验合作是否支持复购。",
+      "Fill convenience gaps through nearby dining partners rather than full-scale food operations; use redemption and satisfaction to test repeat potential."
+    ]
+  ],
+  "Noted Collection": [
+    [
+      "design",
+      [
+        "premium",
+        "partner"
+      ],
+      "保留独立酒店身份并探索品牌体系的市场触达价值",
+      "Retain independent hotel identity while exploring the reach of the brand system",
+      "梳理独特设计与服务卖点并测试特色房型营销",
+      "Identify distinctive design and service propositions and test signature-room marketing",
+      "直接及品牌渠道转化率、房价",
+      "Direct and brand-channel conversion and rates",
+      "先识别已有客人真正付费的独特体验，保留其可识别性；比较特色房净溢价与品牌接入及运营成本。",
+      "Identify distinctive experiences existing guests actually pay for and preserve their identity; compare signature-room premium with affiliation and operating costs."
+    ],
+    [
+      "heritage",
+      [
+        "premium",
+        "partner"
+      ],
+      "将历史资产的独特身份转化为可传播的住宿故事",
+      "Turn heritage identity into a marketable stay narrative",
+      "开发以建筑故事为核心的小型私人体验及内容营销",
+      "Develop small private experiences and content marketing centered on the building story",
+      "体验购买率、渠道转化率",
+      "Experience uptake and channel conversion",
+      "将建筑故事变成预约可售体验而非统一装修，核实文化内容权限及维护成本；比较实际预订转化与内容制作投入。",
+      "Turn the building story into bookable experiences rather than standardized refurbishment; verify content rights and maintenance cost against booking conversion."
+    ],
+    [
+      "conversion",
+      [
+        "cost",
+        "premium"
+      ],
+      "在保留酒店个性的前提下评估品牌合作及改造价值",
+      "Assess brand affiliation and conversion value while retaining hotel individuality",
+      "对比现有运营、品牌接入要求与可保留体验的投资差距",
+      "Compare existing operations, affiliation requirements and investment gaps for retained experiences",
+      "增量投入、增量收益",
+      "Incremental investment and revenue",
+      "将品牌接入前后的分销净收入、费用、改造投入及独立客源流失纳入同一模型；核实具体接入条款再决策。",
+      "Model pre- and post-affiliation net distribution revenue, fees, conversion spend and lost independent demand together; confirm actual terms before deciding."
+    ],
+    [
+      "leisure",
+      [
+        "occupancy",
+        "premium"
+      ],
+      "以独立酒店特色吸引寻求非标准化体验的旅客",
+      "Attract travelers seeking distinctive stays through independent hotel character",
+      "围绕独特空间与目的地体验试点多晚组合",
+      "Pilot multi-night packages centered on unique spaces and destination experiences",
+      "停留时长、特色套餐销量",
+      "Length of stay and signature package sales",
+      "用独特空间及目的地体验延长入住，控制合作供应商成本；检验第二晚增量贡献而非单纯套餐销量。",
+      "Extend stays through distinctive spaces and destination experiences, controlling supplier cost; test incremental second-night contribution rather than package volume."
+    ],
+    [
+      "retail",
+      [
+        "revenue",
+        "partner"
+      ],
+      "保留酒店个性并通过本地合作扩大体验边界",
+      "Retain hotel identity while extending experiences through local partnerships",
+      "与特色商户设计预约制联名体验及消费组合",
+      "Design bookable co-branded experiences and spending packages with distinctive local merchants",
+      "合作收入、体验转化率",
+      "Partnership revenue and experience conversion",
+      "以保留酒店身份为合作筛选条件，按实际预订分成；评估渠道新增客源是否超出原有本地客群。",
+      "Select partners that preserve hotel identity and share revenue on actual bookings; assess whether new channels reach beyond existing local demand."
+    ]
+  ]
+};
+
+// Match terms in project evidence only, not developer name, brand name or photos.
+// Avoid short English substrings and simple explicit negations.
+function containsSignal(text, term) {
+    text = String(text || '').toLowerCase(); term = term.toLowerCase();
+    const literal = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pattern = /[a-z]/.test(term) ? new RegExp('\\b' + literal + '\\b', 'g') : new RegExp(literal, 'g');
+    for (const hit of text.matchAll(pattern)) {
+        const before = text.slice(Math.max(0, hit.index - 24), hit.index);
+        if (!/(?:没有|并非|不具备|缺乏|无|非)\s*$|\b(?:no|not|without|lacks?|lack of)\s+(?:an?\s+|the\s+)?$/i.test(before)) return true;
+    }
+    return false;
+}
+function projectInsights(d, i) {
+    const evidence = ['strength','location','surround','audience','position'];
+    const weights = {strength:4, location:3, surround:3, audience:3, position:2};
+    const detected = projectSignals.map(([id, keys, zh, en]) => {
+        const terms = keys.split('|');
+        const fields = evidence.filter(k => terms.some(t => containsSignal(d[k], t)));
+        return {id, zh, en, score:fields.reduce((n,k)=>n+weights[k],0)};
+    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+    const goals = growthSignals.filter(([id,keys])=>keys.split('|').some(t=>containsSignal(d.growth,t)||containsSignal(d.challenge,t))).map(x=>x[0]);
+    const b = brands[i];
+    const capability = b ? T(...brandCapabilities[b[0]]) : T('品牌能力待确认','Brand capabilities to be confirmed');
+    const available = b ? opportunityRules[b[0]] : [];
+    const ranked = available.map(r=>({r,signal:detected.find(x=>x.id===r[0])})).filter(x=>x.signal).map(x=>({...x,score:x.signal.score+2*x.r[1].filter(g=>goals.includes(g)).length})).sort((a,b)=>b.score-a.score);
+    const best = ranked[0];
+    const market = detected.length ? detected.slice(0,2).map(x=>T(...marketDepth[x.id])).join(' ') : T('现有资料不足以识别需求场景。先核实主要客源、出行目的及周边需求。','Evidence is insufficient to establish a demand scenario. First validate guest segments, trip purposes and surrounding demand.');
+    const objectiveTests = {
+        revenue:['以增量收入减去直接成本、渠道费用及被替代业务贡献，判断是否真正增加利润。','Subtract direct costs, channel fees and displaced contribution from incremental revenue to test actual profit uplift.'],
+        occupancy:['分工作日与周末对比新增间夜、净房价及原有预订被替代情况。','Compare incremental room nights, net rates and displaced bookings separately for weekdays and weekends.'],
+        cost:['比较改造、停业、维护及新增运营成本，按增量经营现金流测算回收周期。','Compare renovation, downtime, maintenance and additional operating costs; model payback from incremental operating cash flow.'],
+        premium:['以同日期、同渠道、同类房型为对照，检验扣除额外服务成本后的净溢价。','Use comparable room types, dates and channels to test net premium after additional service costs.'],
+        partner:['按实际核销、获客成本及分成后贡献判断合作价值，不以曝光量代替收入。','Evaluate partnership value on actual redemption, acquisition cost and post-share contribution, not exposure.']
+    };
+    const validate = goals.length ? T(...objectiveTests[goals[0]]) : T('先用小规模试点与现有经营基线对照，再决定投入。','Compare a small pilot against the operating baseline before committing investment.');
+    let fit, differentiation, actions, idea, dna;
+    if(best) {
+        const r=best.r;
+        dna=T(`${capability}。关键在于将品牌体验转化为可销售产品或经营效率，而非仅增加品牌元素。`,`${capability}. The key is to translate the proposition into a sellable product or operating advantage, not simply add brand cues.`);
+        fit=T(`${r[2]}。${r[8]}`,`${r[3]}. ${r[9]}`);
+        differentiation=ranked.length>1 ? T(`除首要方向外，可探索${ranked[1].r[2]}。${ranked[1].r[8]}`,`A complementary source of differentiation is to ${ranked[1].r[3].charAt(0).toLowerCase()+ranked[1].r[3].slice(1)}. ${ranked[1].r[9]}`) : T(`与同类酒店比较${r[6]}，以实际经营结果验证品牌带来的差异，而非仅凭定位判断。${validate}`,`Benchmark ${r[7]} against comparable hotels to establish whether the proposition creates an operating advantage. ${validate}`);
+        actions=ranked.slice(0,3).map(({r},j)=>T(`${j+1}. ${r[4]}。${j<2?'':r[8]} 验证指标：${r[6]}。`,`${j+1}. ${r[5]}. ${j<2?'':r[9]} Measure: ${r[7]}.`));
+        actions.push(T(`投入决策：${validate}`,`Investment decision: ${validate}`));
+        idea=T(r[2],r[3]);
+    } else {
+        dna=b ? T(b[4],englishDNA[i]) : capability;
+        fit=b ? T(`目前识别出的项目特征未触发${capability}的直接应用规则。应先验证需求和品牌产品要求，不宜仅凭品牌知名度判断适配。`,`The identified characteristics do not trigger a direct application rule for ${capability}. Verify demand and product requirements rather than treating brand recognition as evidence of fit.`) : T('暂无法确认适配品牌，需补充资产及客源资料。','A suitable brand cannot yet be established; additional asset and guest evidence is needed.');
+        differentiation=T('对照备选品牌的产品标准、目标客群、改造投入及分销成本，明确哪些差异可带来净增量经营贡献。','Compare alternative brands on product requirements, target guests, conversion spend and distribution costs to identify differences that could create incremental operating contribution.');
+        actions=[T('1. 收集可比酒店价格、入住率、客群及项目空间条件，建立经营基线。','1. Collect comparable rates, occupancy, segment mix and asset constraints to establish an operating baseline.'),T(`2. 核实品牌要求及目标客群支付意愿。${validate}`,`2. Verify brand requirements and target guests’ willingness to pay. ${validate}`)];
+        idea=T('先验证需求与品牌能力，再确定增长定位。','Validate demand and brand capabilities before defining the growth proposition.');
+    }
+    return {idea,blocks:[['品牌基因','The Brand DNA',dna],['目的地机会','The Destination Opportunity',market],['品牌与项目契合','The Brand × Project Match',fit],['差异化价值','The Differentiation',differentiation],['增长机会','The Growth Opportunity',actions.join('\n\n')]]};
+}
+
+function poster(d, readonly) { let i = recommend(d), b = brands[i]; const {blocks, idea} = projectInsights(d, i); return `<div class="resultintro">${intro(mode === 'sample' ? '示例匹配卡' : '品牌 × 项目匹配卡', mode === 'sample' ? 'Sample Match Card' : 'Brand × Project Match Card', '分析草稿 · 供团队讨论及验证。', 'Draft analysis for team discussion and validation.')}</div><article class="poster" id="poster"><div class="posterhead"><div class="eyebrow">${T('IHG · 品牌 × 项目匹配卡', 'IHG · Brand × Project Match Card')}</div><h2>${esc(b ? T(b[1], b[0]) : T('品牌待确认', 'Brand to be confirmed'))} × ${esc(d.project)}</h2><div>${esc(d.city)} · ${esc(d.name)}</div></div><div class="posterphoto" ${d.photos.length ? `style="background-image:url('${d.photos[0]}')"` : ''}>${d.photos.length ? T('项目图片', 'Project image') : T('参考图片 · 上海外滩英迪格酒店', 'Reference · Hotel Indigo Shanghai On The Bund')}</div><div class="posterbody">${blocks.map(([z, e, v], j) => `<section class="block ${j === 4 ? 'wide' : ''}"><div class="eyebrow">0${j + 1}</div><h3>${T(z, e)}</h3><p>${esc(v)}</p></section>`).join('')}<section class="bigidea"><div class="eyebrow">${T('一句话项目定位', 'BIG IDEA')}</div><p>${esc(idea)}</p></section></div><div class="foot">${T('IHG 发展团队 · 概念原型', 'IHG Growth Team · Prototype')}<span>${T('待验证的机会假设', 'Unverified opportunity hypotheses')}</span></div></article><div class="actions"><button class="primary" onclick="savePNG(this)">${T('保存为 PNG', 'Save as PNG')}</button>${readonly ? `<button class="secondary" onclick="${mode === 'sample' ? 'go(step)' : 'library()'}">${T('返回', 'Back')}</button>` : `<button class="secondary" onclick="store(true)">${T('保存匹配卡', 'Save Match Card')}</button><button class="secondary" onclick="go(4)">${T('编辑输入', 'Edit inputs')}</button>`}<span id="savedmsg" class="sub"></span></div>`; }
+
+async function savePNG(btn) {
+    const old=btn.textContent; btn.disabled=true; btn.textContent=T('正在导出…','Exporting…');
+    try {
+        await document.fonts.ready;
+        const canvas=await html2canvas($('poster'),{scale:2,useCORS:true,backgroundColor:'#ffffff'});
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if(!blob)throw new Error('PNG encoding failed');
+        const url=URL.createObjectURL(blob), a=document.createElement('a');
+        a.href=url; a.download='IHG-Match-Card.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),30000);
+    } catch(e) { alert(T('PNG 导出失败，请检查网络连接后重试。','PNG export failed. Check your internet connection and try again.')); }
+    finally { btn.disabled=false; btn.textContent=old; }
+}
 
 function store(show = false) { let id = activeId || String(Date.now()); activeId = id; let c = { id, data: JSON.parse(JSON.stringify(s)), date: new Date().toLocaleDateString('zh-CN') }; cards = [c, ...cards.filter(x => x.id !== id)]; let msg = T('已保存', 'Saved'); try {
     localStorage.setItem('ihg-cards-v2', JSON.stringify(cards));
