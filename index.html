@@ -1,9 +1,10 @@
+
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>IHG | AI Growth Card Generator</title>
+    <title>IHG AI Growth Card Generator</title>
     <style>
 
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
@@ -916,6 +917,34 @@ h1,h2,h3 {
 @media(max-width:600px) { .growth-card .gc-top { padding:22px 20px 0; min-height:190px; } .growth-card .gc-top.has-photo { min-height:365px; } .growth-card .gc-ihg { font-size:27px; } .growth-card .gc-ihg small { font-size:7px; } .growth-card .gc-series { font-size:9px; letter-spacing:1px; } .growth-card .gc-title { font-size:31px; } .growth-card .has-photo .gc-hero { padding-top:145px; } .growth-card .gc-main { padding:0 20px 20px; } .growth-card .gc-idea { padding:21px 0 23px; margin-bottom:23px; } .growth-card .gc-idea p { font-size:27px; } .growth-card .gc-fit h3,.growth-card .gc-growth h3 { font-size:22px; } .growth-card .gc-pair { grid-template-columns:1fr; gap:17px; padding:20px 0; } .growth-card .gc-note + .gc-note { border-left:0; border-top:1px solid rgba(255,255,255,.24); padding:17px 0 0; } .growth-card .gc-bottom { padding:17px 20px 21px; } .growth-card .gc-disclaimer { text-align:left; } .growth-card .gc-brandbar { padding:0 20px 23px; } .growth-card .gc-person .avatar-display { --avatar-size:62px; } .growth-card .gc-person { gap:12px; } }
 
 
+
+/* Keep the portfolio artwork for later use. Remove this rule to show it again. */
+.growth-card .gc-brandbar { display: none !important; }
+
+/* Persistent workspace navigation; the document remains the scroll container. */
+@media screen {
+  header { position: sticky; top: 0; z-index: 8; }
+  .shell > aside {
+    position: sticky;
+    top: 82px;
+    align-self: start;
+    height: calc(100vh - 82px);
+    height: calc(100dvh - 82px);
+    overflow-y: auto;
+    z-index: 7;
+  }
+  .shell > aside > * { flex-shrink: 0; }
+}
+@media screen and (max-width: 760px) {
+  .shell > aside {
+    top: 70px;
+    height: auto;
+    max-height: calc((100vh - 70px) * .45);
+    max-height: calc((100dvh - 70px) * .45);
+    overflow-y: auto;
+  }
+}
+
 </style>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
   </script>
@@ -1249,7 +1278,7 @@ else if (step === 0) {
     h = profileMarkup(false);
 }
 else if (step === 1) {
-    h = intro('选择品牌', 'Choose a Brand', '选择意向品牌，或由系统根据项目资料推荐。', 'Choose your intended brand or let the system recommend one.') + `<div class="brandgrid" role="group" aria-label="Brand selection"><span class="req brandrequired">${T('品牌选择', 'Brand selection')} *</span><button class="brand auto ${s.brand === 'auto' ? 'selected' : ''}" onclick="selectBrand('auto')"><strong>${T('智能推荐品牌', 'Recommend a brand')}</strong></button>${brands.map((b, i) => `<button class="brand ${s.brand === b[0] ? 'selected' : ''}" onclick="selectBrand('${b[0]}')"><div class="brandlogo" style="background:${brandColors[i]}"><img src="${logoAssets[i]}" alt="${esc(b[0])}"></div><span class="brandname">${esc(b[0])}</span><span>${esc(b[1])}</span></button>`).join('')}</div>` + actions();
+    h = intro('选择品牌', 'Select a Brand', '选择意向品牌，或由系统根据项目资料推荐。', 'Choose your intended brand or let the system recommend one.') + `<div class="brandgrid" role="group" aria-label="Brand selection"><span class="req brandrequired">${T('品牌选择', 'Brand selection')} *</span><button class="brand auto ${s.brand === 'auto' ? 'selected' : ''}" onclick="selectBrand('auto')"><strong>${T('智能推荐品牌', 'Recommend a brand')}</strong></button>${brands.map((b, i) => `<button class="brand ${s.brand === b[0] ? 'selected' : ''}" onclick="selectBrand('${b[0]}')"><div class="brandlogo" style="background:${brandColors[i]}"><img src="${logoAssets[i]}" alt="${esc(b[0])}"></div><span class="brandname">${esc(b[0])}</span><span>${esc(b[1])}</span></button>`).join('')}</div>` + actions();
 }
 else if (step === 2) {
     h = intro('你的项目', 'Your Project', '请填写项目背景。项目名称、所在城市及项目优势为必填项。', 'Provide project context. Project name, city and project strengths are required.') + `<div class="fields">${field('project', '项目名称', 'Project name', '例如：AN 899', 'e.g. AN 899')}${cityField()}${field('location', '项目所在地介绍', 'Location context', '区域文化、发展背景等', 'Local culture and development context', true, true)}${field('surround', '周边商业、交通、景点及客源', 'Surroundings and demand', '商圈、交通节点、客流特征', 'Commercial areas, transit and visitor flows', true)}${field('strength', '项目特点与优势', 'Project strengths', '建筑、区位、资产特色', 'Building, location and asset characteristics', true)}${field('competition', '周边酒店及竞争品牌', 'Competitive landscape', '已知的酒店及竞争环境', 'Known hotels and competitors', true, true)}<div class="wide"><label>${T('项目现场或周边图片（最多 3 张）', 'Project or surroundings photos (up to 3)')}</label><input type="file" accept="image/*" multiple onchange="upload(this.files)"><div class="preview" id="previews">${s.photos.map(p => `<img src="${p}" alt="">`).join('')}</div></div></div>` + actions();
@@ -1258,7 +1287,7 @@ else if (step === 3) {
     h = intro('增长目标', 'Growth Objectives', '明确项目希望实现的商业目标。', 'Define the commercial outcomes for your project.') + `<div class="fields">${field('audience', '核心客群', 'Target guests', '例如：文化探索者、商务客群', 'e.g. cultural explorers, business travelers', true)}${field('position', '市场定位', 'Market positioning', '例如：城市精品生活方式酒店', 'e.g. urban lifestyle boutique hotel', true)}${field('challenge', '挑战或机会', 'Challenges or opportunities', '例如：周边同质化竞争', 'e.g. undifferentiated local competition', true)}${field('growth', '增长方向', 'Growth direction', '例如：休闲、商务、长住、餐饮、会议', 'e.g. leisure, business, extended stay, dining, meetings', true)}</div>` + actions('确认项目简报', 'Review project brief');
 }
 else if (step === 4) {
-    h = intro('确认分析方向', 'Review & Analyze', '请检查项目简报，再生成匹配卡。', 'Review your brief before generating the Match Card.') + `<div class="review">${[['开发者', 'Participant', s.name], ['品牌', 'Brand', s.brand === 'auto' ? T('智能推荐', 'Recommend a brand') : s.brand], ['项目', 'Project', s.project], ['城市', 'City', s.city], ['所在地', 'Location', s.location], ['周边', 'Surroundings', s.surround], ['优势', 'Strengths', s.strength], ['竞争', 'Competition', s.competition], ['客群', 'Guests', s.audience], ['定位', 'Positioning', s.position], ['挑战', 'Challenges', s.challenge], ['增长', 'Growth', s.growth]].map(([z, e, v]) => `<div><b>${T(z, e)}</b><span>${esc(v || T('未填写', 'Not provided'))}</span></div>`).join('')}</div><p class="notice">${T('基于品牌与项目特征的本地规则生成机会假设，非实时 AI 或已验证市场研究。', 'Opportunity hypotheses generated from local brand and project rules, not live AI or verified market research.')}</p><div class="actions"><button class="secondary" onclick="go(3)">${T('返回', 'Back')}</button><button class="primary" onclick="analyze()">${T('生成匹配卡', 'Generate Match Card')}</button></div>`;
+    h = intro('确认分析方向', 'Review and Analyze', '请检查项目简报，再生成匹配卡。', 'Review your brief before generating the Match Card.') + `<div class="review">${[['开发者', 'Participant', s.name], ['品牌', 'Brand', s.brand === 'auto' ? T('智能推荐', 'Recommend a brand') : s.brand], ['项目', 'Project', s.project], ['城市', 'City', s.city], ['所在地', 'Location', s.location], ['周边', 'Surroundings', s.surround], ['优势', 'Strengths', s.strength], ['竞争', 'Competition', s.competition], ['客群', 'Guests', s.audience], ['定位', 'Positioning', s.position], ['挑战', 'Challenges', s.challenge], ['增长', 'Growth', s.growth]].map(([z, e, v]) => `<div><b>${T(z, e)}</b><span>${esc(v || T('未填写', 'Not provided'))}</span></div>`).join('')}</div><p class="notice">${T('基于品牌与项目特征的本地规则生成机会假设，非实时 AI 或已验证市场研究。', 'Opportunity hypotheses generated from local brand and project rules, not live AI or verified market research.')}</p><div class="actions"><button class="secondary" onclick="go(3)">${T('返回', 'Back')}</button><button class="primary" onclick="analyze()">${T('生成匹配卡', 'Generate Match Card')}</button></div>`;
 }
 else
     h = poster(s, false); $('screen').innerHTML = h; }
@@ -2623,7 +2652,7 @@ function poster(d, readonly) {
         <section class="gc-difference"><span class="gc-label">${T('差异化价值', 'Differentiation')}</span><h3>${T(blocks[3][0], blocks[3][1])}</h3><p class="gc-copy">${esc(blocks[3][2])}</p></section>
         <section class="gc-growth"><span class="gc-label">${T('增长机会', 'Growth Opportunities')}</span><h3>${T(blocks[4][0], blocks[4][1])}</h3><div class="gc-copy">${blocks[4][2].split('\n\n').map(v => `<div class="gc-action">${esc(v)}</div>`).join('')}</div></section>
       </div>
-      <div class="gc-bottom"><div class="gc-person">${avatarMarkup(d.profile)}<div><strong>${esc(d.name)}</strong><span class="gc-role">${T('增长大使', 'Growth Ambassador')}</span></div></div><div class="gc-disclaimer">${T('IHG 发展团队 · 概念原型', 'IHG Growth Team · Prototype')}<br>${T('待验证的机会假设', 'Unverified opportunity hypotheses')}</div></div>
+      <div class="gc-bottom"><div class="gc-person">${avatarMarkup(d.profile)}<div><strong>${esc(d.name)}</strong><span class="gc-role">${T('首席增长官', 'Chief Growth Officer')}</span></div></div><div class="gc-disclaimer">${T('IHG 发展团队 · 概念原型', 'IHG Growth Team · Prototype')}<br>${T('待验证的机会假设', 'Unverified opportunity hypotheses')}</div></div>
       ${brandLogoBarHtml()}
     </article><div class="actions"><button class="primary" onclick="savePNG(this)">${T('保存为 PNG', 'Save as PNG')}</button>${readonly ? `<button class="secondary" onclick="${mode === 'sample' ? 'go(step)' : 'library()'}">${T('返回', 'Back')}</button>` : `<button class="secondary" onclick="store(true)">${T('保存匹配卡', 'Save Match Card')}</button><button class="secondary" onclick="go(4)">${T('编辑输入', 'Edit inputs')}</button>`}<span id="savedmsg" class="sub"></span></div>`;
 }
