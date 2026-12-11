@@ -1139,6 +1139,52 @@ h1,h2,h3 {
   .mobile-question-actions .primary {min-width:100px;}
 }
 
+
+/* Restore the full Match Card call to action after the cinematic reveal. */
+.reveal-next { position:relative; z-index:4; align-self:center; width:min(100%,460px); text-align:center; padding:0; margin:0 auto; }
+.reveal-next .primary { display:flex; align-items:center; justify-content:center; gap:14px; width:100%; min-height:54px; padding:13px 16px; background:#fff; color:var(--card-bg); border:1px solid #fff; border-radius:4px; font-size:clamp(16px,2vw,21px); font-weight:600; box-shadow:0 6px 24px #0005; }
+.reveal-next .primary:hover { background:#f5f2eb; }
+.reveal-next .next-label { display:block; margin-bottom:8px; font-size:10px; letter-spacing:1.5px; font-weight:500; text-shadow:0 1px 5px #000; }
+.reveal-top { padding-bottom:8px; }
+.reveal-card.revealing .reveal-next { visibility:hidden; pointer-events:none; }
+.reveal-card:not(.revealing) .reveal-next { animation:next-appear .35s ease-out both; }
+@keyframes next-appear { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) { .reveal-card:not(.revealing) .reveal-next { animation:none; } }
+@media(max-width:760px) { .reveal-next .primary { min-height:46px; font-size:16px; } .reveal-top { padding-bottom:4px; } }
+
+/* Mobile text rhythm and deliberate action layouts. Desktop unchanged. */
+.mobile-copy-break { display:none; }
+@media screen and (max-width:760px) {
+  .mobile-copy-break { display:block; }
+  #screen h1, #screen h2, #screen h3, #screen label {
+    text-wrap:balance; word-break:normal; overflow-wrap:anywhere;
+  }
+  #screen > .sub, .reveal-intro .sub, .resultintro .sub, .mq-hint {
+    text-wrap:balance; overflow-wrap:anywhere; word-break:normal;
+  }
+  .reveal-intro h1 { text-wrap:balance; }
+  .reveal-intro .sub { text-wrap:balance; }
+  .reveal-title, .growth-card .gc-title { text-wrap:balance; }
+  .reveal-idea p, .gc-copy, .notice, .review span, .profile-privacy {
+    text-wrap:pretty; overflow-wrap:anywhere; word-break:normal;
+  }
+  #screen > .actions {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px; align-items:stretch;
+  }
+  #screen > .actions > button { width:100%; min-width:0; min-height:44px; padding:9px 8px;
+    font-size:13px; text-align:center; white-space:normal; text-wrap:balance; overflow-wrap:anywhere; }
+  /* Three actions: primary action occupies the full row; two equal secondary actions below. */
+  #screen > .actions > button:first-child:nth-last-of-type(3) { grid-column:1/-1; }
+  #screen > .actions > #savedmsg { grid-column:1/-1; text-align:center; margin:0; }
+  #screen > .actions > #savedmsg:empty { display:none; }
+  /* Keep the reveal CTA on the card. The download is the full-width secondary action below it. */
+  #screen > .reveal-actions > button:first-child { grid-column:1/-1; }
+  #screen.mobile-wizard > .actions { display:none; }
+  .reveal-next .primary { white-space:normal; text-wrap:balance; min-width:0; gap:8px; padding:10px 12px; }
+  .reveal-next .next-label { text-wrap:balance; }
+}
+
 </style>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
   </script>
@@ -2995,15 +3041,16 @@ function revealMarkup(d) {
     const palette=cardPalettes[b?.[0]]||{bg:'#183957',accent:'#c4dcf5'};
     const rgb=[1,3,5].map(k=>parseInt(palette.bg.slice(k,k+2),16)).join(',');
     const photo=brandHeroImages[b?.[0]]||d.photos[0]||'';
-    return `<div class="reveal-intro"><div class="eyebrow">${T('你的增长之旅','YOUR GROWTH JOURNEY')}</div><h1>${T('今天，解锁你的首席增长官新身份！','Level up as a Chief Growth Officer today!')}</h1><p class="sub">${T('你的项目增长灵感已汇聚成卡片。看看你为这个项目创造了怎样的新可能！','Your growth insights have come together. Discover the new possibilities you’ve created for this project!')}</p></div>
+    return `<div class="reveal-intro"><div class="eyebrow">${T('你的增长之旅','YOUR GROWTH JOURNEY')}</div><h1>${T('今天，解锁你的<br class="mobile-copy-break">首席增长官新身份！','Level up as a Chief Growth Officer today!')}</h1><p class="sub">${T('你的项目增长灵感已汇聚成卡片。<br class="mobile-copy-break">看看你为这个项目创造了怎样的新可能！','Your growth insights have come together. Discover the new possibilities you’ve created for this project!')}</p></div>
     <article class="reveal-card" id="revealCard" style="--card-bg:${palette.bg};--card-rgb:${rgb};--card-accent:${palette.accent}">
       ${photo?`<img class="reveal-visual" src="${esc(photo)}" alt="${esc(b?T(b[1],b[0]):T('项目参考图片','Project reference image'))}">`:''}<div class="reveal-shade" aria-hidden="true"></div>
       <div class="reveal-opening" aria-hidden="true"><div class="reveal-kicker">${T('你的首席增长官','MEET YOUR CHIEF GROWTH OFFICER')}</div>${avatarMarkup(d.profile)}<div class="reveal-opening-name">${esc(d.name)}</div><div class="reveal-opening-role">${T('首席增长官','Chief Growth Officer')}</div></div>
       <div class="reveal-inner"><div class="reveal-top"><span class="reveal-kicker">${T('IHG · 专属增长灵感','IHG · YOUR GROWTH CARD')}</span><div class="reveal-tools"><button type="button" class="reveal-skip" onclick="finishReveal()">${T('跳过','Skip')}</button><button type="button" class="reveal-replay" onclick="replayReveal()" aria-label="${T('重播卡片动画','Replay card reveal')}" title="${T('重播动画','Replay animation')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button></div></div>
+      <div class="reveal-next"><span class="next-label">${T('下一步 · 探索完整增长洞察','NEXT STEP · EXPLORE YOUR INSIGHTS')}</span><button type="button" class="primary" onclick="showResult('poster')">${T('查看我的完整匹配卡','View my full Match Card')} <span aria-hidden="true">→</span></button></div>
       <h2 class="reveal-title"><span class="reveal-brand">${esc(b?T(b[1],b[0]):T('品牌待确认','Brand to be confirmed'))}</span> <span class="reveal-cross">×</span> <span class="reveal-project">${esc(d.project)}</span></h2>
       <div class="reveal-idea"><div class="reveal-kicker">${T('BIG IDEA · 核心判断','BIG IDEA')}</div><p>${esc(idea)}</p></div>
       <div class="reveal-person">${avatarMarkup(d.profile)}<div><strong>${esc(d.name)}</strong><span class="gc-role">${T('首席增长官','Chief Growth Officer')}</span></div></div></div>
-    <div class="reveal-progress" aria-hidden="true"><span></span></div></article><div class="actions"><button type="button" class="primary" onclick="showResult('poster')">${T('预览我的卡片','Preview my card')} →</button><button type="button" class="secondary" onclick="savePNG(this)">${T('保存为 PNG','Download as PNG')}</button><button type="button" class="secondary" onclick="store(true)">${T('保存匹配卡','Save Match Card')}</button><button type="button" class="secondary" onclick="go(4)">${T('编辑输入','Edit inputs')}</button><span id="savedmsg" class="sub"></span></div>`;
+    <div class="reveal-progress" aria-hidden="true"><span></span></div></article><div class="actions reveal-actions"><button type="button" class="secondary" onclick="savePNG(this)">${T('保存为 PNG','Download as PNG')}</button><button type="button" class="secondary" onclick="store(true)">${T('保存匹配卡','Save Match Card')}</button><button type="button" class="secondary" onclick="go(4)">${T('编辑输入','Edit inputs')}</button><span id="savedmsg" class="sub"></span></div>`;
 }
 function showResult(view){resultView=view;render();window.scrollTo(0,0);}
 let revealTimer=0;
